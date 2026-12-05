@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fastfood Stanisławski – Karty Improwizatora</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for sleek look */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(156, 163, 175, 0.4);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(156, 163, 175, 0.7);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes pulse-highlight {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.015); }
+        }
+        .animate-highlight {
+            animation: pulse-highlight 0.4s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
+
+    <!-- Top Navigation / Header -->
+    <header class="sticky top-0 z-30 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-lg shadow-indigo-500/20">
+                    <i data-lucide="drama" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h1 class="font-display font-extrabold text-lg sm:text-xl tracking-tight leading-none">
+                        Fastfood <span class="text-indigo-600 dark:text-indigo-400">Stanisławski</span>
+                    </h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block mt-0.5">
+                        Ściągawka zachowań i statusów dla improwizatorów
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Quick Randomizer Button -->
+                <button id="randomCardBtn" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-sm font-medium transition shadow-sm shadow-indigo-600/20">
+                    <i data-lucide="dices" class="w-4 h-4"></i>
+                    <span class="hidden md:inline">Losuj kartę</span>
+                </button>
+
+                <!-- Quick Stage Prompt (3 random behaviors) -->
+                <button id="quickPromptBtn" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/20 text-sm font-medium transition active:scale-95" title="Wylosuj 3 konkretne impulsy do zagrania">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">3 impulsy</span>
+                </button>
+
+                <!-- Theme Toggle -->
+                <button id="themeToggle" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition" aria-label="Przełącz motyw">
+                    <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+                    <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        
+        <!-- Search & Filter Bar -->
+        <div class="flex flex-col md:flex-row gap-3 mb-6">
+            <div class="relative flex-1">
+                <i data-lucide="search" class="w-5 h-5 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="Szukaj postaci lub konkretnego zachowania (np. 'mrugaj', 'status', 'kontakt wzrokowy', 'bohater')..." 
+                    class="w-full pl-11 pr-10 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm sm:text-base shadow-sm transition"
+                >
+                <button id="clearSearchBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Category Pills -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 md:pb-0" id="categoryFilters">
+                <button data-cat="all" class="cat-btn active px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm">
+                    Wszystkie (18)
+                </button>
+                <button data-cat="status" class="cat-btn px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    Status
+                </button>
+                <button data-cat="archetype" class="cat-btn px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    Archetypy i cechy
+                </button>
+                <button data-cat="relation" class="cat-btn px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    Relacje i intencje
+                </button>
+                <button data-cat="seduction" class="cat-btn px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    Uwodzenie
+                </button>
+                <button data-cat="favorites" class="cat-btn px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-1.5">
+                    <i data-lucide="star" class="w-3.5 h-3.5 text-amber-500"></i>
+                    Ulubione (<span id="favCount">0</span>)
+                </button>
+            </div>
+        </div>
+
+        <!-- Quick Character Jump Pills -->
+        <div class="mb-6">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2.5 flex items-center justify-between">
+                <span>Szybki wybór karty:</span>
+                <span id="resultsCounter" class="font-normal lowercase">Wyświetlono 18 kart</span>
+            </div>
+            <div id="quickJumpContainer" class="flex flex-wrap gap-1.5">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <!-- Cards Grid -->
+        <div id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Populated by JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden text-center py-16 px-4">
+            <div class="w-16 h-16 rounded-2xl bg-slate-100 dark:bg-slate-900 flex items-center justify-center mx-auto mb-4 text-slate-400">
+                <i data-lucide="search-x" class="w-8 h-8"></i>
+            </div>
+            <h3 class="text-lg font-bold mb-1">Brak pasujących kart lub zachowań</h3>
+            <p class="text-slate-500 dark:text-slate-400 text-sm max-w-md mx-auto mb-4">
+                Spróbuj wpisać inne słowo kluczowe lub zresetuj aktywne filtry kategorii.
+            </p>
+            <button id="resetAllBtn" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition">
+                Pokaż wszystkie karty
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Focus / Stage Mode Modal (Single Card or 3 Random Impulses) -->
+    <div id="focusModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-highlight">
+            <!-- Modal Header -->
+            <div id="modalHeader" class="p-5 sm:p-6 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div id="modalIconWrap" class="w-11 h-11 rounded-2xl flex items-center justify-center text-white shadow-md">
+                        <i id="modalIcon" data-lucide="crown" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span id="modalCategoryBadge" class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Kategoria</span>
+                        <h2 id="modalTitle" class="font-display font-extrabold text-xl sm:text-2xl leading-tight">Tytuł karty</h2>
+                    </div>
+                </div>
+                <button id="closeModalBtn" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-300 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div id="modalBody" class="p-5 sm:p-6 overflow-y-auto space-y-2.5 flex-1">
+                <!-- Populated dynamically -->
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="p-4 sm:px-6 bg-slate-50 dark:bg-slate-950/50 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <button id="modalDrawThreeBtn" class="px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        Wylosuj 3 z tej karty
+                    </button>
+                    <button id="modalCopyBtn" class="px-3.5 py-2 rounded-xl bg-slate-200/70 dark:bg-slate-800 hover:bg-slate-300/70 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-medium transition flex items-center gap-1.5">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                        <span>Kopiuj listę</span>
+                    </button>
+                </div>
+                <button id="modalNextRandomBtn" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+                    <i data-lucide="shuffle" class="w-4 h-4"></i>
+                    Losuj inną kartę
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-3 rounded-2xl shadow-xl text-sm font-medium flex items-center gap-2.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 dark:text-emerald-600"></i>
+            <span id="toastMessage">Skopiowano do schowka!</span>
+        </div>
+    </div>
+
+    <script>
+        // Complete database extracted directly from Fastfood Stanisławski-Karty.pdf
+        const CARDS_DATA = [
+            {
+                id: 'wysoki-status',
+                title: 'Wysoki Status',
+                subtitle: 'Aby mieć WYSOKI STATUS',
+                category: 'status',
+                categoryLabel: 'Status',
+                color: 'from-amber-500 to-orange-600',
+                badgeBg: 'bg-amber-500/10 text-amber-700 dark:text-amber-300',
+                icon: 'crown',
+                behaviors: [
+                    'Posiadaj władzę (walcz o władzę)',
+                    'Kiedy mówisz: na zmianę raz podnoś swój status, a następnie obniżaj cudzy',
+                    'Bądź bardziej zrelaksowany i nieruchomy od partnera',
+                    'Zmiażdż każde „wyzwanie”',
+                    'Zwlekaj z reakcją',
+                    'Utrzymuj kontakt wzrokowy co najmniej 5 sekund (nigdy nie odwracaj szybko wzroku)',
+                    'Trzymaj głowę nieruchomo, gdy wypowiadasz każde zdanie',
+                    'Mrugaj mniej niż inni',
+                    'Unikaj mrugania w czasie konfrontacji',
+                    'Poruszaj się płynnie, często zastygaj w bezruchu',
+                    'Używaj czasami długiego „yyy” zanim rozpoczniesz zdanie',
+                    'Zajmuj dużo miejsca',
+                    'Bądź bardzo zrelaksowany (chyba że dojdzie do wyzwania – wtedy atakuj)',
+                    'Weź kilka oddechów zanim coś powiesz',
+                    'Dotykaj twarzy innych, włosów, klep lub głaszcz ich po głowie'
+                ]
+            },
+            {
+                id: 'niski-status',
+                title: 'Niski Status',
+                subtitle: 'Aby mieć NISKI STATUS',
+                category: 'status',
+                categoryLabel: 'Status',
+                color: 'from-sky-500 to-blue-600',
+                badgeBg: 'bg-sky-500/10 text-sky-700 dark:text-sky-300',
+                icon: 'feather',
+                behaviors: [
+                    'Podziwiaj rzeczy innych, ich postawę, ale skrycie lub niepewnie',
+                    'Odpowiadaj natychmiast',
+                    'Przygryzaj dolną wargę podczas uśmiechu',
+                    'Mrugaj więcej niż partner',
+                    'Miej szeroko otwarte oczy',
+                    'Nie posiadaj auta, pracy, kochanka i nie martw się tym',
+                    'Trać oddech gdy mówisz',
+                    'Przerywaj kontakt wzrokowy, ale ciekaw się, czy twój partner już na ciebie nie patrzy, aby móc popatrzeć mu w oczy',
+                    'Z radością opowiadaj historie, które obniżają twój status, albo wpierw podnoszą, aby spadł na samo dno',
+                    'Uwłaczaj sobie ochoczo',
+                    'Śmiej się na krótkim oddechu',
+                    'Miej głupkowaty śmiech',
+                    'Drap się nerwowo po kolanach',
+                    'Naśladuj ukradkiem partnera',
+                    'Pozwól innym kontrolować scenę',
+                    'Miej nerwowe ruchy',
+                    'Często dotykaj swojej twarzy (głowy)',
+                    'Mów pełnymi zdaniami',
+                    'Zwracaj się do ludzi po imieniu',
+                    'Łącz stopy palcami, pięty na zewnątrz',
+                    'Siadaj powoli – i patrz wtedy na innych',
+                    'Dodaj bardzo krótkie „e” przed zdaniem',
+                    'Zajmuj mniej miejsca niż partner (ale nie pochylaj się)',
+                    'Trzymaj łokcie blisko tułowia'
+                ]
+            },
+            {
+                id: 'uprzykrzyc-czas',
+                title: 'Uprzykrzyć Komuś Czas',
+                subtitle: 'Aby UPRZYKRZYĆ Komuś Czas (1 & 2)',
+                category: 'relation',
+                categoryLabel: 'Relacje i intencje',
+                color: 'from-rose-500 to-red-600',
+                badgeBg: 'bg-rose-500/10 text-rose-700 dark:text-rose-300',
+                icon: 'flame',
+                behaviors: [
+                    'Mów do innych, że cię nudzą',
+                    'Przedrzeźniaj sposób zachowania tej osoby',
+                    'Bądź nadmiernie uprzejmy (sarkastycznie)',
+                    'Pożycz od tej osoby pieniądze lub inne rzeczy',
+                    'Próbuj kontrolować osobę',
+                    'Zaprzeczaj',
+                    'Krytykuj: wygląd, zwierzęta, bliskich, umiejętności seksualne, język',
+                    'Zawstydzaj innych i wykorzystuj ich',
+                    'Oskarżaj o głupotę, przygnębienie, podłość',
+                    'Udzielaj rad (nieproszonych)',
+                    'Jęcz, warcz, zgrzytaj zębami, krzycz',
+                    'Uderz kogoś / naruszaj osobistą przestrzeń innych',
+                    'Przerywaj, gdy ktoś mówi',
+                    'Rób miny do innych osób',
+                    'Źle rozum osobę (przesłyszenia)',
+                    'Wygrywaj, sprawiaj aby ktoś przegrał',
+                    'Traktuj protekcjonalnie',
+                    'Powtarzaj złe uwagi (historie) o niej',
+                    'Zaczynaj zdania od „ty zawsze” albo „ty nigdy”',
+                    'Wylej coś na kogoś, skrępuj kogoś, torturuj kogoś',
+                    'Mów tylko o sobie i bądź zainteresowany tylko sobą',
+                    'Bądź denerwująco bezceremonialny',
+                    'Bądź niespokojny, stukaj palcami',
+                    'Psuj, niszcz lub konfiskuj własność innych',
+                    'Zmieniaj temat, sprzeczaj się, drocz z innymi',
+                    'Wprawiaj w zakłopotanie, myl kogoś z inną osobą',
+                    'Grymaś, wzdychaj, marszcz brwi, sap',
+                    'Patrz się ze złością na innych, rób irytujące gesty',
+                    'Śmiej się w nieodpowiednim czasie',
+                    'Torpeduj pomysły innych',
+                    'Wiedz, co każdy chce powiedzieć',
+                    'Odwracaj wzrok od ludzi',
+                    'Wykorzystuj kogoś do własnych pomysłów',
+                    'Tykaj ludzi palcem, dotykaj głowy lub twarzy innych',
+                    'Interesuj się kimś, a potem ewidentnie trać zainteresowanie',
+                    'Szkaluj kogoś, szydź z ludzi',
+                    'Mów do kogoś w trzeciej osobie'
+                ]
+            },
+            {
+                id: 'uprzyjemnic-czas',
+                title: 'Uprzyjemnić Komuś Czas',
+                subtitle: 'Aby Komuś UPRZYJEMNIĆ Czas (1 & 2)',
+                category: 'relation',
+                categoryLabel: 'Relacje i intencje',
+                color: 'from-emerald-500 to-teal-600',
+                badgeBg: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
+                icon: 'heart-handshake',
+                behaviors: [
+                    'Zadawaj osobom pytania o nie i interesuj się ich odpowiedziami',
+                    'Pytaj o radę lub opinię',
+                    'Podziwiaj i chwal ich głos, ciało, sposób w jaki cokolwiek robią',
+                    'Komplementuj innych i zauważaj ludzi pierwszy',
+                    'Obdarzaj ludzi humorem i dobrym nastrojem (bądź uśmiechnięta/y)',
+                    'Zwracaj się sercem do osób, z którymi rozmawiasz',
+                    'Znajduj innym ludziom przyjaciół, partnerów seksualnych',
+                    'Pozwalaj mówić innym o sobie',
+                    'Dawaj prezenty (kwiaty)',
+                    'Okazuj, że cieszysz się z ich towarzystwa',
+                    'Pozwól im wygrać; spraw aby poczuli się ważni, rozluźnieni',
+                    'Proponuj jedzenie, picie, seks, pieniądze',
+                    'Cytuj innych (z podziwem)',
+                    'Odpowiadaj natychmiast',
+                    'Podzielaj ich smutki, problemy',
+                    'Podziel się jakimś sekretem',
+                    'Opowiadaj miłe historie o osobie, z którą rozmawiasz',
+                    'Wykonuj za nią prace (napraw coś, zrób pranie, zmyj naczynia, posprzątaj)',
+                    'Zgadzaj się z innymi, potwierdzaj',
+                    'Bądź skromny (usłużny), pozytywny (entuzjastyczny) i łagodny wobec innych',
+                    'Daj się kontrolować',
+                    'Ośmielaj (kiwaj głową, uśmiechaj się)',
+                    'Opowiadaj historyjki i żarty (stosownie)',
+                    'Realizuj życzenia innych, zanim jeszcze o tym pomyślą',
+                    'Miej jakąś ułomność i bądź z tym szczęśliwa(y)',
+                    'Chwal mieszkanie, zachowanie, zwierzęta innych itp.',
+                    'Pozostawaj zadowolona(y), gdy coś się tobie nie uda',
+                    'Proponuj wakacje, wycieczkę, piknik, wyjście do kina, rozrywkę itp.',
+                    'Wspieraj cokolwiek ta osoba robi lub mówi',
+                    'Opowiadaj historie na jej korzyść',
+                    'Dotykaj, całuj, tul (jeśli to możliwe)',
+                    'Pytaj: jakie są jej trzy życzenia? (i spróbuj je spełnić)'
+                ]
+            },
+            {
+                id: 'piekna',
+                title: 'Piękna / Atrakcyjna',
+                subtitle: 'Aby Być Uważanym Za PIĘKNĄ',
+                category: 'archetype',
+                categoryLabel: 'Archetypy i cechy',
+                color: 'from-pink-500 to-rose-500',
+                badgeBg: 'bg-pink-500/10 text-pink-700 dark:text-pink-300',
+                icon: 'sparkles',
+                behaviors: [
+                    'Bądź powolna, omdlewająca, sensualna',
+                    'Kontroluj wygląd (w lustrze)',
+                    'Zwracaj uwagę na swoje dobre punkty (cechy)',
+                    'Tańcz, ćwicz, pozuj, bądź modelką',
+                    'Używaj swoich oczu bardziej ekspresyjnie',
+                    'Dużo się śmiej (pokazuj zęby)',
+                    'Dotykaj i głaszcz się',
+                    'Chodź wyprostowana',
+                    'Martw się o figurę, skórę, make-up',
+                    'Pytaj się o własną atrakcyjność',
+                    'Czyhaj na komplementy',
+                    'Nudź się, gdy rozmowa nie dotyczy ciebie',
+                    'Miej lepszy profil',
+                    'Miej (albo pożądaj) bogatych i/albo atrakcyjnych kochanków',
+                    'Utrzymuj ciało w otwartej pozycji',
+                    'Patrz w lustro',
+                    'Wydawaj sensualne dźwięki',
+                    'Znaj sławnych ludzi, rzucaj nazwiskami',
+                    'Posiadaj coś w sobie, co uważasz za paskudne',
+                    'Uważaj, że inni są brzydcy',
+                    'Panikuj, gdy znajdziesz pryszcz',
+                    'Pokazuj innym swoje zdjęcia'
+                ]
+            },
+            {
+                id: 'bohater',
+                title: 'Bohater',
+                subtitle: 'Aby Być Uważanym Za BOHATERA',
+                category: 'archetype',
+                categoryLabel: 'Archetypy i cechy',
+                color: 'from-red-600 to-amber-600',
+                badgeBg: 'bg-red-500/10 text-red-700 dark:text-red-300',
+                icon: 'shield',
+                behaviors: [
+                    'Posiadaj broń',
+                    'Bądź uważny i czujny, wykrywaj zagrożenia i wroga',
+                    'Bądź zaatakowany (kiedyś, przez coś lub kogoś)',
+                    'Objawiaj siłę i muskulaturę',
+                    'Miej mocny, rezonujący głos',
+                    'Miej swobodny śmiech',
+                    'Miej wysoki status (trzymaj głowę prosto gdy mówisz, mniej mrugaj oczami, patrz prosto w oczy)',
+                    'Śmiej się dużo – pokazuj zęby',
+                    'Rozdawaj śmiałe spojrzenia',
+                    'Zabij coś (kogoś) / uratuj kogoś',
+                    'Opowiadaj o swoich niezwykłych przygodach',
+                    'Rozpocznij walkę',
+                    'Pokazuj blizny, trofea i medale',
+                    'Wyobrażaj sobie srebrną kulę w środku piersi, która świeci wspaniałym światłem',
+                    'Podejmuj śmiało ryzyko',
+                    'Miej ukochaną',
+                    'Strzeż i broń swojego honoru',
+                    'Bądź nieczuły na ból',
+                    'Spraw, aby ludzie czuli się bezpieczni, gdy jesteś w pobliżu',
+                    'Przechwalaj się'
+                ]
+            },
+            {
+                id: 'dusza-towarzystwa',
+                title: 'Dusza Towarzystwa',
+                subtitle: 'Aby Być DUSZĄ TOWARZYSTWA',
+                category: 'archetype',
+                categoryLabel: 'Archetypy i cechy',
+                color: 'from-fuchsia-500 to-purple-600',
+                badgeBg: 'bg-fuchsia-500/10 text-fuchsia-700 dark:text-fuchsia-300',
+                icon: 'party-popper',
+                behaviors: [
+                    'Podziwiaj ludzi i rzeczy',
+                    'Zgadzaj się, akceptuj wszystko',
+                    'Bądź pozytywna(y), rozpromieniony(a), głośna(y), sexy i szczęśliwa(y)',
+                    'Bądź hojna(y) i wielkoduszna(y)',
+                    'Zachęcaj ludzi do łamania reguł i łam tabu',
+                    'Znaj fascynujące plotki',
+                    'Pamiętaj imiona ludzi (i używaj ich)',
+                    'Zachęcaj i sugeruj zabawę, taniec, śpiewanie piosenek, zawody, gry itp.',
+                    'Bądź zdrowy(a), dbający(a) o formę i bardzo zrelaksowany',
+                    'Wygłupiaj się, rób sztuczki',
+                    'Przebieraj się w ubrania innych ludzi',
+                    'Schlebiaj i komplementuj',
+                    'Namawiaj ludzi do picia (upijania się), proponuj jedzenie, picie, seks, narkotyki itp.',
+                    'Zaproponuj rozbieranego pokera',
+                    'Przedstawiaj sobie ludzi nawzajem, bądź imprezowym swatem (swatką)',
+                    'Śmiej się często i z łatwością',
+                    'Naruszaj przestrzeń osobistą, ale z wdziękiem i dla zabawy',
+                    'Rób „wielkie wejścia” (ta-dam!)',
+                    'Dostosowuj status do partnera i ośmielaj go',
+                    'Często rób wielkie oczy',
+                    'Udawaj dla zabawy, że ludzie mają wyższy lub niższy status',
+                    'Graj na instrumentach, śpiewaj albo puszczaj muzykę',
+                    'Opowiadaj żarty i zachęcaj innych',
+                    'Dotykaj innych i używaj dużo miejsca'
+                ]
+            },
+            {
+                id: 'tajemniczy',
+                title: 'Tajemnicza / Tajemniczy',
+                subtitle: 'Aby Być Uważanym Za TAJEMNICZĄ(EGO)',
+                category: 'archetype',
+                categoryLabel: 'Archetypy i cechy',
+                color: 'from-violet-600 to-indigo-800',
+                badgeBg: 'bg-violet-500/10 text-violet-700 dark:text-violet-300',
+                icon: 'eye',
+                behaviors: [
+                    'Bądź skryta(y) i milcząca(y)',
+                    'Rób aluzje i znaczące pauzy',
+                    'Otrzymuj dziwne prezenty, odbieraj dziwne telefony itp.',
+                    'Zachowuj się jak medium (wiedz, co się stanie za chwilę)',
+                    'Śmiej się z własnych myśli',
+                    'Znaj sekrety innych osób',
+                    'Zastanawiaj się: Czy masz broń? Wroga? Świetne zdrowie? Ochronę?',
+                    'Patrz tak, jakbyś wszystko rozumiała (rozumiał)',
+                    'Uśmiechaj się w tajemnicy',
+                    'Bądź w podróży bez powodu (w drodze do laboratorium, NASA, więzienia, na biegun bez konkretnego powodu)',
+                    'Wchodź w trans',
+                    'Bądź kontrolowany(a) przez jakąś siłę (opętany/a)',
+                    'Zmieniaj nagle nastrój',
+                    'Odczuwaj ból z jakiegoś powodu, ale ukrywaj to przed innymi',
+                    'Spodziewaj się ataku',
+                    'Poruszaj się powoli i wyglądaj, jakbyś nie miał(a) szans na ratunek',
+                    'Miej niczym niewytłumaczalne prośby',
+                    'Wiedz rzeczy o innych ludziach, których nie masz żadnego powodu znać'
+                ]
+            },
+            {
+                id: 'pokazac-ze-nudny',
+                title: 'Pokazać Komuś, Że Jest Nudny',
+                subtitle: 'Aby Pokazać Komuś Że Jest NUDNY(A)',
+                category: 'relation',
+                categoryLabel: 'Relacje i intencje',
+                color: 'from-slate-500 to-zinc-600',
+                badgeBg: 'bg-slate-500/10 text-slate-700 dark:text-slate-300',
+                icon: 'clock',
+                behaviors: [
+                    'Ziewaj',
+                    'Przerywaj',
+                    'Zmieniaj temat',
+                    'Narzekaj, że cały czas mówi te same rzeczy',
+                    'Wiedz, co chce powiedzieć',
+                    'Ignoruj',
+                    'Uderzaj głową w ścianę',
+                    'Proś, aby wyszedł (wyszła)',
+                    'Powiedz: „Czy ty kiedyś się słyszałeś(łaś)?”',
+                    'Zadzwoń do kogoś, zacznij czytać książkę, gazetę',
+                    'Opowiedz historię o tym, jak jest nudny(a)',
+                    'Pytaj: „co?”, „przepraszam?”, „słucham?”',
+                    'Gap się na niego (nią), starając się nie patrzeć',
+                    'Potwierdzaj lub zaprzeczaj zbyt wcześnie, tak jakbyś nie słuchał(a) uważnie',
+                    'Patrz na zegarek'
+                ]
+            },
+            {
+                id: 'komputer',
+                title: 'Komputer',
+                subtitle: 'Aby Być Uważanym Za KOMPUTER',
+                category: 'archetype',
+                categoryLabel: 'Archetypy i cechy',
+                color: 'from-cyan-600 to-teal-700',
+                badgeBg: 'bg-cyan-500/10 text-cyan-700 dark:text-cyan-300',
+                icon: 'cpu',
+                behaviors: [
+                    'Bądź skuteczny(a) – wszystko musi być na swoim miejscu',
+                    'Bądź chłodny(a) i zdystansowany(a)',
+                    'Bądź samotny(a) – nie miej przyjaciół i niech będzie ci z tym dobrze',
+                    'Bądź „drewniany(a)”',
+                    'Bądź nieczuły(a) na emocje (swoje ani innych ludzi)',
+                    'Bądź nieczuły(a) na ból i przyjemność',
+                    'Unikaj fizycznego kontaktu',
+                    'Wyrażaj swoją miłość lub nienawiść obojętnie',
+                    'Używaj „pozbawionego wyrazu” suchego głosu',
+                    'Nie miej czasu na błahostki',
+                    'Traktuj innych, jakby byli bardzo wolni, ospali',
+                    'Uważaj, że inni ludzie są głupi',
+                    'Przed odpowiedzią na pytanie pauzuj albo odpowiadaj starając się strząsnąć z siebie odpowiedź',
+                    'Proponuj rozwiązania',
+                    'Całkowicie powstrzymuj wewnętrznie przemoc'
+                ]
+            },
+            {
+                id: 'winny',
+                title: 'Winny',
+                subtitle: 'Aby Być Uważanym Za WINNEGO',
+                category: 'archetype',
+                categoryLabel: 'Archetypy i cechy',
+                color: 'from-yellow-600 to-amber-700',
+                badgeBg: 'bg-yellow-500/10 text-yellow-700 dark:text-yellow-300',
+                icon: 'alert-circle',
+                behaviors: [
+                    'Przepraszaj',
+                    'Złam albo zniszcz coś',
+                    'Spowiadaj się przed innymi (np. że potrąciłaś/eś kogoś i uciekłaś/eś, że usiadłaś/eś na małym zwierzątku, że kogoś skrzywdziłaś/eś, że coś ukradłaś/eś, że zostawiłaś/eś brudną toaletę)',
+                    'Unikaj patrzenia w oczy, zwieszaj głowę',
+                    'Cokolwiek nie zrobisz, tłumacz się z powodów',
+                    'Wprawiaj innych w zakłopotanie i czuj się z tym podle',
+                    'Zapominaj o takich rzeczach jak zamknięcie lodówki, szafki, bramki itp.',
+                    'Pomagaj ludziom bardziej niż tego potrzebują (lub niekompetentnie)',
+                    'Bądź zainteresowany(a) i zaniepokojony(a)',
+                    'Pożycz coś i nie oddaj',
+                    'Często powtarzaj: „Czy w porządku?”, „Czy masz coś przeciwko?”',
+                    'Kłam na temat używania antykoncepcji',
+                    'Wyjawiaj sekrety innych ludzi',
+                    'Nie pamiętaj o zasadach i obowiązujących regułach religijnych',
+                    'Wzdychaj'
+                ]
+            },
+            {
+                id: 'inteligentny',
+                title: 'Inteligentny',
+                subtitle: 'Aby Być Uważanym Za INTELIGENTNEGO',
+                category: 'archetype',
+                categoryLabel: 'Archetypy i cechy',
+                color: 'from-blue-600 to-indigo-700',
+                badgeBg: 'bg-blue-500/10 text-blue-700 dark:text-blue-300',
+                icon: 'graduation-cap',
+                behaviors: [
+                    'Poprawiaj ludzi i wiedz wszystko',
+                    'Wyjaśniaj zaskakujące rzeczy',
+                    'Buduj złożone zdania, używaj rzadkich i długich wyrazów, precyzuj wyrażenia',
+                    'Zachowuj się tak, jakby inni byli głupsi lub nie mieli racji',
+                    'Cytuj statystyki (wymyślaj je) i mów: „Jak powiedział Arystoteles...”',
+                    'Wtrącaj obce zdania (gibberish?)',
+                    'Przerywaj i nie słuchaj',
+                    'Wydawaj z siebie „myślące” dźwięki (mmm, aaa)',
+                    'Gwiżdż Bacha',
+                    'Przyjmuj poważny stosunek, spieraj się i dyskutuj',
+                    'Bądź pisarzem, profesorem, lekarzem',
+                    'Miej ze sobą książkę albo kalkulator, rób notatki',
+                    'Podawaj zawiłe informacje, wykładaj, steruj rozmową',
+                    'Krytykuj i oceniaj',
+                    'Rzucaj nazwiskami, mów o mało znanych książkach, filmach, artystach',
+                    'Podkreślaj własny geniusz',
+                    'Zaczynaj zdania od: „Moim zdaniem...”, „Jak już powiedziałem...”, „Wszystko zależy od tego, co rozumiesz przez...”, „W takich okolicznościach...”'
+                ]
+            },
+            {
+                id: 'zly-rodzic',
+                title: 'Zły Rodzic',
+                subtitle: 'Aby Być Uważanym Za ZŁEGO RODZICA',
+                category: 'archetype',
+                categoryLabel: 'Archetypy i cechy',
+                color: 'from-orange-600 to-red-700',
+                badgeBg: 'bg-orange-500/10 text-orange-700 dark:text-orange-300',
+                icon: 'megaphone',
+                behaviors: [
+                    'Oskarżaj o brak czułości',
+                    'Proś ludzi, aby coś zrobili, a potem rób to sam(a)',
+                    'Poprawiaj wygląd ludzi',
+                    'Bądź męczennikiem, zdegustowany(a), bezinteresowny(a)',
+                    'Bądź jazgotliwy(a), apodyktyczny(a) lub szyderczy(a) (ton głosu)',
+                    'Bądź nadopiekuńczy(a) („Jeszcze tam cię zgwałcą”)',
+                    'Krytykuj innych wygląd, zachowanie, morale, przyjaciół',
+                    'Konfiskuj rzeczy, twórz przeszkody',
+                    'Wszystko musi być po twojemu – tylko ty wiesz jak coś zrobić',
+                    'Nie słuchaj, gderaj, podglądaj',
+                    'Jedz pozostawione jedzenie',
+                    'Wykrywaj ciemne sprawki',
+                    'Dawaj porady (mało wartościowe)',
+                    'Porównuj z innymi, poniżaj publicznie, wpędzaj w poczucie winy',
+                    'Nalegaj, aby być pocałowaną(ym) z należytym szacunkiem',
+                    'Narzucaj cele',
+                    'Mów ludziom rzeczy, o których wiedzą',
+                    'Rób uszczypliwe uwagi (mów do siebie o tym, co robią inni)',
+                    'Używaj często słowa „Oczywiście” oraz zaczynaj zdania od „Ty zawsze...”, „Ty nigdy...”',
+                    'Wydawaj z siebie obrzydliwe dźwięki i rób niezadowolone miny',
+                    'Nic, co ktoś zrobi, nie satysfakcjonuje cię',
+                    'Miej zastrzeżenia co do przyjaciół, kochanków, zwierząt, lenistwa itp.'
+                ]
+            },
+            {
+                id: 'zadowolony-szczesliwy',
+                title: 'Zadowolony i Szczęśliwy',
+                subtitle: 'Aby Wyglądać Na ZADOWOLONEGO I SZCZĘŚLIWEGO',
+                category: 'archetype',
+                categoryLabel: 'Archetypy i cechy',
+                color: 'from-lime-500 to-emerald-600',
+                badgeBg: 'bg-lime-500/10 text-lime-700 dark:text-lime-300',
+                icon: 'smile',
+                behaviors: [
+                    'Zachowuj się tak, jakbyś miał(a) zachwycający sekret',
+                    'Zwracaj się do innych z dobrymi intencjami i z humorem',
+                    'Lubisz dotykać rzeczy, łącznie z sobą samą (samym)',
+                    'Masz w głowie ulubioną wesołą piosenkę',
+                    'Uśmiechaj się dla czystej przyjemności, tańcz, śpiewaj',
+                    'Nie słuchaj naprawdę',
+                    'Bądź spokojna(y), radosna(y), żywy(a), rozbudzony(a) i pełny(a) życia',
+                    'Bądź pozytywnie nastawiona(y) do wszystkiego',
+                    'Uważaj, że ciało jest po to, aby dawać przyjemność',
+                    'Miej dużo czasu',
+                    'Pobłażaj sobie (czekolada, napoje)',
+                    'Proponuj pomoc, ale nie przejmuj się tym za bardzo',
+                    'Miej zwierzątko',
+                    'Powtarzaj po cichu mantrę „Kocham to wszystko”, „Mam wszystko czego mi trzeba”',
+                    'Pozostawaj zadowolona(y), gdy coś ci się nie uda',
+                    'Rozmawiaj swobodnie (podawaj osobiste informacje)',
+                    'Nie bierz niczego zbyt poważnie',
+                    'Psuj rzeczy, ale nie czuj winy',
+                    'Używaj otwartej postawy ciała'
+                ]
+            },
+            {
+                id: 'normalny',
+                title: 'Normalny',
+                subtitle: 'Aby Być Uważanym Za NORMALNEGO',
+                category: 'archetype',
+                categoryLabel: 'Archetypy i cechy',
+                color: 'from-teal-600 to-slate-600',
+                badgeBg: 'bg-teal-500/10 text-teal-700 dark:text-teal-300',
+                icon: 'user-check',
+                behaviors: [
+                    'Zgadzaj się z ostrożnością',
+                    'Zadawaj nudne pytania',
+                    'Chodź do kościoła, bądź konserwatywna(y) i formalna(y)',
+                    'Kontroluj swój wygląd, opinie i czas',
+                    'Nie przepadaj za kontaktem fizycznym',
+                    'Nie przeklinaj (dopóki inni nie zaczną, a jeśli już to rób to z pełną świadomością)',
+                    'Nie zajmuj zbyt wiele miejsca, chyba że naśladujesz kogoś innego',
+                    'Dyskutuj o nudnych rzeczach (TV, pogoda, rodzina, kościół, ogród, stan posiadania itp.)',
+                    'Poszukuj otuchy',
+                    'Uważaj innych za dziwnych',
+                    'Miej psa',
+                    'Miej delikatny uśmiech albo ledwo zauważalny grymas',
+                    'Miej umiarkowany i/lub nerwowy ton głosu',
+                    'Przyłączaj się (do grupy, rozmowy) z ostrożnością',
+                    'Słuchaj najbardziej nudnej osoby',
+                    'Zachowuj wobec innych przyjazny dystans',
+                    'Śmiej się umiarkowanie',
+                    'Siedź symetrycznie',
+                    'Pokazuj zdjęcia rodzinne',
+                    'Wierć się delikatnie i staraj się to ukryć',
+                    'Mów frazesy, komunały',
+                    'Staraj się nie podejmować inicjatywy',
+                    'Panikuj przez moment i po chwili wracaj do stanu spokoju',
+                    'Używaj konwencjonalnych gestów i postaw w odpowiedniej kolejności'
+                ]
+            },
+            {
+                id: 'palant',
+                title: 'Palant',
+                subtitle: 'Aby Być Uważanym Za PALANTA',
+                category: 'archetype',
+                categoryLabel: 'Archetypy i cechy',
+                color: 'from-red-700 to-rose-900',
+                badgeBg: 'bg-red-500/10 text-red-700 dark:text-red-300',
+                icon: 'angry',
+                behaviors: [
+                    'Bądź nietaktowna(y) – w rozmowach o miłości, o romansach',
+                    'Pierz publicznie brudy',
+                    'Zachowuj się źle, bądź fanatykiem',
+                    'Przechwalaj się i miej pretensje do całego świata',
+                    'Przerywaj (zmieniaj temat)',
+                    'Wytykaj cudze wady – mów ludziom jak bardzo są wstrętni, śmierdzący, głupi, aroganccy, nudni, brzydcy itp.',
+                    'Zmuszaj do życzliwości (molestuj ludzi)',
+                    'Dręcz i irytuj innych',
+                    'Zmuszaj ludzi do bezsensownych, głupich aktywności',
+                    'Każdy temat sprowadzaj do seksu lub wydalania',
+                    'Zdobądź zainteresowanie ludzi, a potem gub temat, trać wątek',
+                    'Opowiadaj bezsensowne dowcipy',
+                    'Śmiej się agresywnie (niezdrowo)',
+                    'Uderz kogoś',
+                    'Rób bałagan – bądź niezdarna(y), rozlewaj rzeczy',
+                    'Naruszaj przestrzeń osobistą innych',
+                    'Nigdy nie bierz „nie” za odpowiedź („jak kobieta mówi ‘nie’, znaczy że chce”)',
+                    'Obwiniaj i zrzucaj winę na innych',
+                    'Śpiewaj, gwiżdż, mrucz (irytująco)',
+                    'Miej napady złości',
+                    'Biadol, skoml, mów płaczliwym głosem, jeśli nie możesz osiągnąć celu albo coś nie idzie twoją drogą'
+                ]
+            },
+            {
+                id: 'uwiesc-mezczyzne',
+                title: 'Uwieść Mężczyznę',
+                subtitle: 'Aby Uwieść Mężczyznę (1 & 2)',
+                category: 'seduction',
+                categoryLabel: 'Uwodzenie',
+                color: 'from-rose-500 to-pink-600',
+                badgeBg: 'bg-rose-500/10 text-rose-700 dark:text-rose-300',
+                icon: 'heart',
+                behaviors: [
+                    'Poproś go do tańca',
+                    'Podziwiaj jego gust i podnoś jego ego',
+                    'Trać oddech',
+                    'Bądź blisko niego, bądź dwuznaczna, tajemnicza i podatna na zranienie',
+                    'Pieść (głaszcz) siebie oraz pieść przedmioty tak, jakby były częściami jego ciała',
+                    'Śmiej się z łatwością – szczególnie z jego żartów',
+                    'Spraw, aby wiedział, że jest wyjątkowy i że jesteś osiągalna',
+                    'Powtarzaj w myśli mantrę „Weź mnie!”',
+                    'Daj mu jeść, pić (alkohol, narkotyki), zrób kolację przy świecach',
+                    'Jedz uwodzicielsko',
+                    'Miej niski, miękki głos, szepcz do ucha, wzdychaj, mrucz, wydawaj sensualne dźwięki',
+                    'Utrzymuj kontakt wzrokowy, patrz mu w oczy',
+                    'Zwilżaj wargi, baw się włosami, delikatnie faluj, poruszaj się sensualnie, pozuj',
+                    'Mów często „tak”',
+                    'Dotykaj go gdy mówisz, masuj, pieść',
+                    'Promieniuj szczęściem',
+                    'Mów o prywatnych sprawach, zwierz się z sekretu',
+                    'Rozluźnij ubranie, eksponuj szyję, ściągnij buty, podnieś ramiona aby uwydatnić biust',
+                    'Uwielbiaj sympatyczne zwierzątka i dzieci',
+                    'Oprzyj głowę na jego ramieniu',
+                    'Poruszaj swoją stopą w górę i w dół jego nogi',
+                    'Pozwól, aby czuł twój oddech na ciele (dmuchaj przez tkaninę jego ubrania)',
+                    'Rób seksualne insynuacje, podpowiedzi',
+                    'Pokaż mu coś w sypialni',
+                    'Twierdź, że nie chcesz się angażować'
+                ]
+            },
+            {
+                id: 'uwiesc-kobiete',
+                title: 'Uwieść Kobietę',
+                subtitle: 'Aby Uwieść Kobietę (1 & 2)',
+                category: 'seduction',
+                categoryLabel: 'Uwodzenie',
+                color: 'from-purple-600 to-rose-600',
+                badgeBg: 'bg-purple-500/10 text-purple-700 dark:text-purple-300',
+                icon: 'flame',
+                behaviors: [
+                    'Bądź chłopięcy, figlarny, uprzejmy, rycerski albo bądź bohaterem (wysoki status, naturalny lider)',
+                    'Bądź blisko niej, obdarzaj zupełną uwagą, utrzymuj kontakt wzrokowy',
+                    'Mów otwarcie o swoich osobistych sprawach i rozmawiaj o możliwości zaangażowania się',
+                    'Błagaj, proś, płacz, płaszcz się – albo bądź władczy, arbitralny, twardy i pewny',
+                    'Komplementuj, rozśmieszaj ją, powiedz że ją kochasz i że dobrze pachnie',
+                    'Posiadaj wadę, feler (jesteś gejem, impotentem, masz ranę z wojny, jesteś prawiczkiem)',
+                    'Powtarzaj w myśli mantrę „Kocham cię” (wariant 1) lub „Nienawidzę cię” (wariant 2)',
+                    'Rzuć się na nią, a potem przepraszaj',
+                    'Kochaj małe futerkowe zwierzątka i dzieci; posiadaj niewiarygodnie posłusznego psa',
+                    'Proponuj przytulenie, baw się jej włosami, wyciągnij jej pyłek kurzu z oka',
+                    'Oddychaj w tym samym tempie co ona, używaj miękkiego głosu, mów: „Powiedz to jeszcze raz...”',
+                    'Dotknij jej piersi (przez przypadek), dotknij jej twarzy, włosów, głowy',
+                    'Bądź macho ale wrażliwym, wysportowanym (demonstruj siłę i zdolności fizyczne)',
+                    'Panuj nad nią, kontroluj, steruj, zdominuj ją fizycznie, karć ją i strofuj',
+                    'Eksponuj siłę charakteru; posiadaj domy, auta, samoloty, inne kobiety itd.',
+                    'Dawaj brutalne rady, upij ją, zamknij drzwi (na klucz, na zamek)',
+                    'Przeproś za bycie pobudzonym / oskarż ją o to, że jesteś pobudzony',
+                    'Zwiększaj, intensyfikuj kontakt fizyczny, mów że to jej wina, że jej pragniesz',
+                    'Trzymaj głowę nieruchomo podczas mówienia',
+                    'Twierdź, że wiesz o czym myśli, czego chce',
+                    'Proponuj pieniądze, groźby, szantaż; upieraj się, bądź bezwzględny',
+                    'Ocieraj się o meble, mrucz, głaszcz ją, pokaż jej książki/filmy pornograficzne',
+                    'Bierz na siebie pełną odpowiedzialność; bądź wojownikiem (zabiłeś kogoś); rozbierz się'
+                ]
+            },
+            {
+                id: 'zyskac-sympatie',
+                title: 'Zyskać Sympatię',
+                subtitle: 'Aby Zyskać SYMPATIĘ',
+                category: 'relation',
+                categoryLabel: 'Relacje i intencje',
+                color: 'from-indigo-500 to-sky-500',
+                badgeBg: 'bg-indigo-500/10 text-indigo-700 dark:text-indigo-300',
+                icon: 'heart-crack',
+                behaviors: [
+                    'Wzdychaj',
+                    'Miej śmiały, waleczny uśmiech',
+                    'Bądź niezdarna(y), niedołężna(y)',
+                    'Płacz, szlochaj, zasłoń twarz i „płacz”',
+                    'Bądź zaaferowana(y), zakłopotana(y)',
+                    'Bądź bezrobotna(y) – właśnie straciłaś(eś) pracę, bądź bez środków do życia, chwilowo bez domu',
+                    'Staraj się pomóc, ale bądź w tym kiepska(i)',
+                    'Zrań się (wylej coś na siebie)',
+                    'Podziwiaj innych (zazdrość im)',
+                    'Miej jakieś upośledzenie lub wadę wymowy (np. sepleń)',
+                    'Miej strasznego szefa, dziecko, rodzeństwo, lokatora, guru',
+                    'Karz się, gdy coś ci się nie uda',
+                    'Opowiadaj łzawe historie',
+                    'Bądź zła(y) w łóżku, bądź samotna(y), nie miej kochanka(i)',
+                    'Otrzymuj sprośne, groźne telefony, listy, maile',
+                    'Traktuj siebie jako ofiarę: nikt cię nie lubi, ktoś cię oszukał, twój zwierzak cię unika'
+                ]
+            }
+        ];
+
+        // App State
+        let state = {
+            searchQuery: '',
+            activeCategory: 'all',
+            favorites: JSON.parse(localStorage.getItem('stanislawski_favs') || '[]'),
+            activeModalCardId: null
+        };
+
+        // DOM Elements
+        const cardsGrid = document.getElementById('cardsGrid');
+        const quickJumpContainer = document.getElementById('quickJumpContainer');
+        const searchInput = document.getElementById('searchInput');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+        const resultsCounter = document.getElementById('resultsCounter');
+        const emptyState = document.getElementById('emptyState');
+        const favCount = document.getElementById('favCount');
+        const focusModal = document.getElementById('focusModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalCategoryBadge = document.getElementById('modalCategoryBadge');
+        const modalIconWrap = document.getElementById('modalIconWrap');
+        const modalBody = document.getElementById('modalBody');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+
+        // Initialize Theme
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        }
+
+        document.getElementById('themeToggle').addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+        });
+
+        // Toast Helper
+        let toastTimeout;
+        function showToast(msg) {
+            toastMessage.textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2500);
+        }
+
+        // Clipboard Helper (compliant with iframe rules)
+        function copyToClipboard(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Skopiowano zachowania do schowka!');
+            } catch (err) {
+                showToast('Nie udało się skopiować tekstu.');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // Toggle Favorite
+        function toggleFavorite(cardId, event) {
+            if (event) event.stopPropagation();
+            const idx = state.favorites.indexOf(cardId);
+            if (idx === -1) {
+                state.favorites.push(cardId);
+                showToast('Dodano kartę do ulubionych');
+            } else {
+                state.favorites.splice(idx, 1);
+                showToast('Usunięto z ulubionych');
+            }
+            localStorage.setItem('stanislawski_favs', JSON.stringify(state.favorites));
+            updateFavCount();
+            renderCards();
+        }
+
+        function updateFavCount() {
+            favCount.textContent = state.favorites.length;
+        }
+
+        // Highlight matching text
+        function highlightText(text, query) {
+            if (!query) return text;
+            const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const regex = new RegExp(`(${escaped})`, 'gi');
+            return text.replace(regex, '<mark class="bg-amber-200 dark:bg-amber-500/40 text-slate-900 dark:text-white rounded px-0.5">$1</mark>');
+        }
+
+        // Helper to get filtered cards based on active category and search query
+        function getFilteredCards() {
+            const q = state.searchQuery.trim().toLowerCase();
+            return CARDS_DATA.filter(card => {
+                // Category filter
+                if (state.activeCategory === 'favorites' && !state.favorites.includes(card.id)) {
+                    return false;
+                } else if (state.activeCategory !== 'all' && state.activeCategory !== 'favorites' && card.category !== state.activeCategory) {
+                    return false;
+                }
+
+                // Search query filter
+                if (!q) return true;
+                const titleMatch = card.title.toLowerCase().includes(q) || card.subtitle.toLowerCase().includes(q);
+                const behaviorMatch = card.behaviors.some(b => b.toLowerCase().includes(q));
+                return titleMatch || behaviorMatch;
+            });
+        }
+
+        // Render Quick Jump Pills (synchronized with active filters)
+        function renderQuickJump(filteredCards = getFilteredCards()) {
+            const quickJumpSection = quickJumpContainer.parentElement;
+            if (filteredCards.length === 0) {
+                quickJumpSection.classList.add('hidden');
+                return;
+            }
+            quickJumpSection.classList.remove('hidden');
+
+            quickJumpContainer.innerHTML = filteredCards.map(card => `
+                <button 
+                    onclick="openCardModal('${card.id}')"
+                    class="px-2.5 py-1 rounded-lg text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 dark:hover:border-indigo-500 text-slate-700 dark:text-slate-300 transition active:scale-95"
+                >
+                    ${card.title}
+                </button>
+            `).join('');
+        }
+
+        // Filter & Render Cards
+        function renderCards() {
+            const q = state.searchQuery.trim().toLowerCase();
+            const filtered = getFilteredCards();
+
+            renderQuickJump(filtered);
+            resultsCounter.textContent = `Wyświetlono ${filtered.length} z ${CARDS_DATA.length} kart`;
+
+            if (filtered.length === 0) {
+                cardsGrid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            cardsGrid.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+
+            cardsGrid.innerHTML = filtered.map(card => {
+                const isFav = state.favorites.includes(card.id);
+                // If searching, prioritize showing matching behaviors first
+                let displayedBehaviors = card.behaviors;
+                if (q) {
+                    const matching = card.behaviors.filter(b => b.toLowerCase().includes(q));
+                    if (matching.length > 0) displayedBehaviors = matching;
+                }
+
+                return `
+                <article 
+                    onclick="openCardModal('${card.id}')"
+                    class="group bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500/60 shadow-sm hover:shadow-xl hover:shadow-indigo-500/5 transition-all duration-200 flex flex-col cursor-pointer overflow-hidden"
+                >
+                    <!-- Card Header -->
+                    <div class="p-5 pb-3 flex items-start justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br ${card.color} flex items-center justify-center text-white shadow-md shrink-0 group-hover:scale-105 transition-transform">
+                                <i data-lucide="${card.icon}" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <span class="inline-block text-[11px] font-semibold px-2 py-0.5 rounded-md ${card.badgeBg} mb-1">
+                                    ${card.categoryLabel}
+                                </span>
+                                <h2 class="font-display font-bold text-lg leading-snug text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                                    ${highlightText(card.title, q)}
+                                </h2>
+                            </div>
+                        </div>
+
+                        <button 
+                            onclick="toggleFavorite('${card.id}', event)" 
+                            class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition ${isFav ? 'text-amber-500' : 'text-slate-300 dark:text-slate-600 hover:text-amber-400'}"
+                            title="${isFav ? 'Usuń z ulubionych' : 'Dodaj do ulubionych'}"
+                        >
+                            <i data-lucide="star" class="w-5 h-5 ${isFav ? 'fill-amber-500' : ''}"></i>
+                        </button>
+                    </div>
+
+                    <!-- Behaviors Preview List -->
+                    <div class="px-5 py-2 flex-1">
+                        <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300">
+                            ${displayedBehaviors.slice(0, 6).map(b => `
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-2 shrink-0"></span>
+                                    <span class="leading-relaxed">${highlightText(b, q)}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+
+                    <!-- Card Footer -->
+                    <div class="px-5 py-3.5 mt-2 bg-slate-50/70 dark:bg-slate-950/40 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
+                        <span>${card.behaviors.length} zachowań na karcie</span>
+                        <span class="text-indigo-600 dark:text-indigo-400 flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                            Pełna karta <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </span>
+                    </div>
+                </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // Open Full Card Modal
+        function openCardModal(cardId) {
+            const card = CARDS_DATA.find(c => c.id === cardId);
+            if (!card) return;
+
+            state.activeModalCardId = cardId;
+            modalTitle.textContent = card.subtitle;
+            modalCategoryBadge.textContent = card.categoryLabel;
+            modalIconWrap.className = `w-11 h-11 rounded-2xl bg-gradient-to-br ${card.color} flex items-center justify-center text-white shadow-md shrink-0`;
+            modalIconWrap.innerHTML = `<i data-lucide="${card.icon}" class="w-6 h-6"></i>`;
+
+            document.getElementById('modalDrawThreeBtn').classList.remove('hidden');
+
+            renderModalBehaviors(card.behaviors);
+
+            focusModal.classList.remove('hidden');
+            focusModal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function renderModalBehaviors(behaviorsList, isThreeImpulses = false) {
+            modalBody.innerHTML = behaviorsList.map((b, index) => `
+                <div 
+                    onclick="this.classList.toggle('bg-indigo-50'); this.classList.toggle('dark:bg-indigo-950/40'); this.classList.toggle('border-indigo-400');"
+                    class="p-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/40 hover:border-indigo-300 dark:hover:border-indigo-700 transition cursor-pointer flex items-start gap-3 select-none"
+                    title="Kliknij, aby podświetlić jako aktywne na scenie"
+                >
+                    <span class="w-6 h-6 rounded-lg ${isThreeImpulses ? 'bg-amber-500 text-white' : 'bg-indigo-600/10 text-indigo-600 dark:text-indigo-400'} font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                        ${index + 1}
+                    </span>
+                    <span class="text-sm sm:text-base text-slate-800 dark:text-slate-100 leading-relaxed font-medium">
+                        ${b}
+                    </span>
+                </div>
+            `).join('');
+        }
+
+        // Open 3 Random Impulses Modal
+        function openThreeImpulsesModal(specificCardId = null) {
+            let sourceCard;
+            if (specificCardId) {
+                sourceCard = CARDS_DATA.find(c => c.id === specificCardId);
+            } else {
+                sourceCard = CARDS_DATA[Math.floor(Math.random() * CARDS_DATA.length)];
+            }
+
+            state.activeModalCardId = sourceCard.id;
+            const shuffled = [...sourceCard.behaviors].sort(() => 0.5 - Math.random());
+            const selectedThree = shuffled.slice(0, 3);
+
+            modalTitle.textContent = `3 impulsy: ${sourceCard.title}`;
+            modalCategoryBadge.textContent = 'Szybki zestaw sceniczny';
+            modalIconWrap.className = `w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-white shadow-md shrink-0`;
+            modalIconWrap.innerHTML = `<i data-lucide="sparkles" class="w-6 h-6"></i>`;
+
+            document.getElementById('modalDrawThreeBtn').classList.remove('hidden');
+            renderModalBehaviors(selectedThree, true);
+
+            focusModal.classList.remove('hidden');
+            focusModal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeModal() {
+            focusModal.classList.add('hidden');
+            focusModal.classList.remove('flex');
+        }
+
+        // Event Listeners
+        searchInput.addEventListener('input', (e) => {
+            state.searchQuery = e.target.value;
+            clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+            renderCards();
+        });
+
+        clearSearchBtn.addEventListener('click', () => {
+            state.searchQuery = '';
+            searchInput.value = '';
+            clearSearchBtn.classList.add('hidden');
+            renderCards();
+        });
+
+        document.getElementById('resetAllBtn').addEventListener('click', () => {
+            state.searchQuery = '';
+            searchInput.value = '';
+            clearSearchBtn.classList.add('hidden');
+            setCategory('all');
+        });
+
+        function setCategory(cat) {
+            state.activeCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = 'cat-btn active px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm flex items-center gap-1.5';
+                } else {
+                    btn.className = 'cat-btn px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-1.5';
+                }
+            });
+            renderCards();
+        }
+
+        document.querySelectorAll('.cat-btn').forEach(btn => {
+            btn.addEventListener('click', () => setCategory(btn.dataset.cat));
+        });
+
+        document.getElementById('randomCardBtn').addEventListener('click', () => {
+            const randomCard = CARDS_DATA[Math.floor(Math.random() * CARDS_DATA.length)];
+            openCardModal(randomCard.id);
+        });
+
+        document.getElementById('quickPromptBtn').addEventListener('click', () => {
+            openThreeImpulsesModal();
+        });
+
+        document.getElementById('modalDrawThreeBtn').addEventListener('click', () => {
+            if (state.activeModalCardId) {
+                openThreeImpulsesModal(state.activeModalCardId);
+            }
+        });
+
+        document.getElementById('modalNextRandomBtn').addEventListener('click', () => {
+            let nextCard;
+            do {
+                nextCard = CARDS_DATA[Math.floor(Math.random() * CARDS_DATA.length)];
+            } while (nextCard.id === state.activeModalCardId && CARDS_DATA.length > 1);
+            openCardModal(nextCard.id);
+        });
+
+        document.getElementById('modalCopyBtn').addEventListener('click', () => {
+            const items = Array.from(modalBody.querySelectorAll('span:last-child')).map(el => `• ${el.textContent.trim()}`);
+            const textToCopy = `${modalTitle.textContent}\n\n${items.join('\n')}`;
+            copyToClipboard(textToCopy);
+        });
+
+        document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+        focusModal.addEventListener('click', (e) => {
+            if (e.target === focusModal) closeModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !focusModal.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
+
+        // Initial render
+        updateFavCount();
+        renderCards();
+    </script>
+</body>
+</html>
