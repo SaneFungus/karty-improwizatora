@@ -1,4 +1,4 @@
-// Drukarka termiczna Bluetooth z rodziny „cat printer” (MX10, MX05, MX06, GB01, GT01…).
+// Drukarka termiczna Bluetooth z rodziny "cat printer" (MX10, MX05, MX06, GB01, GT01…).
 // Działa przez Web Bluetooth: Chrome/Edge na Androidzie i komputerze, strona z https lub localhost.
 //
 // Protokół (opisany przez społeczność, m.in. projekty NaitLee/Cat-Printer i WerWolv/catprinter):
@@ -227,7 +227,45 @@
     return linie;
   }
 
-  function uklad(ctx, bloki, baza, rysuj) {
+  // Zdjęcie -> same czarne i białe punkty (rozpraszanie Atkinsona: jaśniejsze i czytelniejsze
+  // na papierze termicznym niż zwykłe progowanie). Najpierw rozciągamy jasność od 2% do 98%.
+  function rastruj(zrodlo, w, h) {
+    var k = document.createElement('canvas'); k.width = w; k.height = h;
+    var c = k.getContext('2d');
+    c.fillStyle = '#fff'; c.fillRect(0, 0, w, h);
+    c.drawImage(zrodlo, 0, 0, w, h);
+    var img = c.getImageData(0, 0, w, h), d = img.data, n = w * h;
+    var g = new Float32Array(n), hist = new Uint32Array(256), i;
+    for (i = 0; i < n; i++) {
+      var v = (d[i * 4] * 299 + d[i * 4 + 1] * 587 + d[i * 4 + 2] * 114) / 1000;
+      g[i] = v; hist[v | 0]++;
+    }
+    var lo = 0, hi = 255, suma = 0;
+    for (i = 0; i < 256; i++) { suma += hist[i]; if (suma > n * 0.02) { lo = i; break; } }
+    suma = 0;
+    for (i = 255; i >= 0; i--) { suma += hist[i]; if (suma > n * 0.02) { hi = i; break; } }
+    if (hi - lo < 20) { lo = 0; hi = 255; }
+    for (i = 0; i < n; i++) {
+      var t = Math.min(1, Math.max(0, (g[i] - lo) / (hi - lo)));
+      g[i] = 255 * Math.pow(t, 0.8); // lekko rozjaśnione półcienie: papier termiczny drukuje ciemno
+    }
+    var sasiedzi = [[1, 0], [2, 0], [-1, 1], [0, 1], [1, 1], [0, 2]];
+    for (var y = 0; y < h; y++) {
+      for (var x = 0; x < w; x++) {
+        i = y * w + x;
+        var stara = g[i], nowa = stara < 128 ? 0 : 255, blad = (stara - nowa) / 8;
+        g[i] = nowa;
+        for (var s = 0; s < 6; s++) {
+          var xx = x + sasiedzi[s][0], yy = y + sasiedzi[s][1];
+          if (xx >= 0 && xx < w && yy < h) g[yy * w + xx] += blad;
+        }
+        d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = nowa; d[i * 4 + 3] = 255;
+      }
+    }
+    return img;
+  }
+
+  function uklad(ctx, bloki, baza, rysuj, obrazy) {
     var y = 4, szer = SZEROKOSC - 2 * MARGINES;
     var rodzina = 'system-ui, "Segoe UI", Roboto, Arial, sans-serif';
     function pisz(tekst, font, wciecie, prefiks) {
@@ -263,6 +301,10 @@
           if (rysuj) for (var x = MARGINES; x < SZEROKOSC - MARGINES; x += 16) ctx.fillRect(x, y + 10, 8, 2);
           y += 24; break;
         case 'odstep': y += b.h || 12; break;
+        case 'obraz':
+          var wysObrazu = Math.round(b.zrodlo.height * SZEROKOSC / b.zrodlo.width);
+          if (rysuj && obrazy) obrazy.push({ y: y + 4, h: wysObrazu, zrodlo: b.zrodlo });
+          y += wysObrazu + 10; break;
       }
     });
     return y + 4;
@@ -277,7 +319,9 @@
     var ctx = kanwa.getContext('2d');
     ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, SZEROKOSC, wys);
     ctx.fillStyle = '#000'; ctx.textBaseline = 'alphabetic';
-    uklad(ctx, bloki, baza, true);
+    var obrazy = [];
+    uklad(ctx, bloki, baza, true, obrazy);
+    obrazy.forEach(function (o) { ctx.putImageData(rastruj(o.zrodlo, SZEROKOSC, o.h), 0, o.y); });
     return kanwa;
   }
 

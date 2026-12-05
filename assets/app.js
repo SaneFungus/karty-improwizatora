@@ -199,6 +199,7 @@
   });
   $('losujKarte').addEventListener('click', function () { otworzKarte(losowy(KARTY).id); });
   $('losujImpulsy').addEventListener('click', function () { otworzKarte(losowy(KARTY).id, true); });
+  $('nowaScena').addEventListener('click', function () { zacznijScene([]); });
 
   function kopiuj(tekst) {
     if (navigator.clipboard && window.isSecureContext) {
@@ -233,9 +234,44 @@
     ];
   }
 
-  function blokiSkladu(sklad, naglowek) {
+  function blokiSetupu(setup) {
+    var b = [];
+    if (setup && setup.miejsce) b.push({ typ: 'tekst', tekst: 'Gdzie: ' + setup.miejsce });
+    if (setup && setup.relacja) b.push({ typ: 'tekst', tekst: 'Kim są dla siebie: ' + setup.relacja });
+    return b;
+  }
+
+  // Podpis zdjęcia: scena, setup i obsada (kto grał kogo).
+  function blokiZdjecia(obraz, zaj, sc, f) {
+    var kiedy = new Date(f.czas).toLocaleString('pl-PL', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    var b = [
+      { typ: 'maly', tekst: (sc ? 'SCENA ' + sc.nr + ' · ' : '') + (zaj && zaj.nazwa ? zaj.nazwa + ' · ' : '') + kiedy },
+      { typ: 'obraz', zrodlo: obraz }
+    ];
+    if (sc) {
+      b = b.concat(blokiSetupu(sc.setup));
+      if (sc.sklad.length) {
+        b.push({ typ: 'podtytul', tekst: 'Obsada' });
+        b.push({ typ: 'lista', elementy: sc.sklad.map(function (o) { return (o.gracz || 'bez imienia') + ' – ' + o.karta; }) });
+      }
+    }
+    b.push({ typ: 'odstep', h: 4 });
+    b.push({ typ: 'maly', tekst: 'Karty Improwizatora' });
+    return b;
+  }
+
+  async function drukujZdjecie(f) {
+    var sc = f.scenaId ? await Archiwum.pobierz('sceny', f.scenaId) : null;
+    var zaj = await Archiwum.pobierz('zajecia', f.zajeciaId);
+    var obraz = await createImageBitmap(f.blob);
+    await drukuj(blokiZdjecia(obraz, zaj, sc, f));
+  }
+
+  function blokiSkladu(sklad, naglowek, setup) {
     var b = [];
     if (naglowek) b.push({ typ: 'maly', tekst: naglowek });
+    b = b.concat(blokiSetupu(setup));
+    if (setup && (setup.miejsce || setup.relacja)) b.push({ typ: 'linia' });
     sklad.forEach(function (o, i) {
       var k = karta(o.kartaId);
       if (i > 0) b.push({ typ: 'ciecie' });
@@ -357,14 +393,8 @@
     var nr = sceny.reduce(function (m, s) { return Math.max(m, s.nr); }, 0) + 1;
     scena = {
       id: Archiwum.noweId('s'), zajeciaId: z.id, nr: nr, start: new Date().toISOString(), koniec: null,
-      minutnik: null, notatka: '',
-      sklad: sklad.map(function (o) {
-        var k = karta(o.kartaId);
-        return {
-          gracz: o.gracz || '', kartaId: k.id, karta: k.tytul, kategoria: k.kategoria,
-          impulsy: o.impulsy ? o.zachowania.slice() : [], calaKarta: !o.impulsy, zachowania: o.zachowania.slice()
-        };
-      })
+      minutnik: null, notatka: '', setup: { miejsce: '', relacja: '' },
+      sklad: sklad.map(function (o) { return pozycjaSkladu(o.gracz, o.kartaId, o.zachowania, o.impulsy); })
     };
     await zapiszScene();
     scena._zajecia = z;
@@ -383,18 +413,93 @@
     return Archiwum.zapisz('sceny', kopia);
   }
 
+  function pozycjaSkladu(gracz, kartaId, zachowania, impulsy) {
+    var k = karta(kartaId);
+    return {
+      gracz: gracz || '', kartaId: k.id, karta: k.tytul, kategoria: k.kategoria,
+      impulsy: impulsy ? zachowania.slice() : [], calaKarta: !impulsy, zachowania: zachowania.slice()
+    };
+  }
+
   function renderujScene() {
     var z = scena._zajecia;
     $('scenaInfo').textContent = 'Scena ' + scena.nr + ' · ' + (z.nazwa ? z.nazwa + ' · ' : '') + dataPL(z.data);
+    renderujSetup();
     $('scenaKarty').className = 'scena-karty' + (scena.sklad.length > 1 ? ' wiele' : '');
-    $('scenaKarty').innerHTML = scena.sklad.map(function (o) {
+    $('scenaKarty').innerHTML = scena.sklad.map(function (o, i) {
       return '<div class="scena-karta kat-' + o.kategoria + '">' +
-        (o.gracz ? '<div class="kto">' + esc(o.gracz) + '</div>' : '') +
+        '<div class="scena-karta-gora">' +
+        '<input class="aktor" data-i="' + i + '" value="' + esc(o.gracz) + '" placeholder="Kto gra? (imię)" autocomplete="off">' +
+        '<button class="mini" data-zmien="' + i + '" aria-label="Inna karta" title="Inna karta">' + Ikony.svg('losuj') + '</button>' +
+        '<button class="mini" data-usun="' + i + '" aria-label="Usuń postać" title="Usuń postać">' + Ikony.svg('x') + '</button>' +
+        '</div>' +
         '<h3>' + esc(o.karta) + '</h3>' +
         '<ol>' + o.zachowania.map(function (z) { return '<li>' + esc(z) + '</li>'; }).join('') + '</ol></div>';
-    }).join('');
+    }).join('') +
+      '<button class="dodaj-postac" id="dodajPostac">' + Ikony.svg('plus') + 'Dodaj postać</button>';
     $('scenaLiczbaZdjec').textContent = scena._zdjec ? '(' + scena._zdjec + ')' : '';
   }
+
+  // ---------- setup sceny: gdzie i kim są dla siebie ----------
+  var SETUP = window.SETUP || { miejsca: [], relacje: [] };
+  function renderujSetup() {
+    var s = scena.setup;
+    function wiersz(pole, etykieta, wartosc) {
+      return '<div class="setup-wiersz"><span class="setup-etykieta">' + etykieta + '</span>' +
+        '<span class="setup-wartosc' + (wartosc ? '' : ' puste') + '">' + esc(wartosc || '—') + '</span>' +
+        '<button class="mini" data-setup="' + pole + '" aria-label="Losuj: ' + etykieta + '" title="Losuj">' + Ikony.svg('losuj') + '</button></div>';
+    }
+    $('scenaSetup').innerHTML = (s.miejsce || s.relacja)
+      ? wiersz('miejsce', 'Gdzie', s.miejsce) + wiersz('relacja', 'Kim są dla siebie', s.relacja)
+      : '<button class="przycisk akcent szeroki" data-setup="oba">' + Ikony.svg('iskry') + 'Losuj setup: miejsce i relacja</button>';
+  }
+  function losujInne(lista, obecne) {
+    var inne = lista.filter(function (x) { return x !== obecne; });
+    return losowy(inne.length ? inne : lista);
+  }
+  $('scenaSetup').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-setup]'); if (!b) return;
+    var co = b.dataset.setup;
+    if (co === 'oba' || co === 'miejsce') scena.setup.miejsce = losujInne(SETUP.miejsca, scena.setup.miejsce);
+    if (co === 'oba' || co === 'relacja') scena.setup.relacja = losujInne(SETUP.relacje, scena.setup.relacja);
+    renderujSetup();
+    zapiszScene();
+  });
+
+  // ---------- obsada: aktorzy, zmiana i dodawanie postaci ----------
+  $('scenaKarty').addEventListener('input', function (e) {
+    if (e.target.classList.contains('aktor')) scena.sklad[+e.target.dataset.i].gracz = e.target.value;
+  });
+  $('scenaKarty').addEventListener('change', function (e) {
+    if (e.target.classList.contains('aktor')) {
+      scena.sklad[+e.target.dataset.i].gracz = e.target.value.trim();
+      zapiszScene();
+    }
+  });
+  $('scenaKarty').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && e.target.classList.contains('aktor')) e.target.blur();
+  });
+  $('scenaKarty').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'dodajPostac') {
+      var zajete = scena.sklad.map(function (o) { return o.kartaId; });
+      var wolne = KARTY.filter(function (k) { return zajete.indexOf(k.id) < 0; });
+      var k = losowy(wolne.length ? wolne : KARTY);
+      scena.sklad.push(pozycjaSkladu('', k.id, tasuj(k.zachowania).slice(0, 3), true));
+      renderujScene(); zapiszScene();
+      var pola = $('scenaKarty').querySelectorAll('.aktor');
+      pola[pola.length - 1].focus();
+    } else if (b.dataset.zmien) {
+      var i = +b.dataset.zmien, o = scena.sklad[i];
+      var nowa = losujInne(KARTY, karta(o.kartaId));
+      var impulsy = !o.calaKarta;
+      scena.sklad[i] = pozycjaSkladu(o.gracz, nowa.id, impulsy ? tasuj(nowa.zachowania).slice(0, 3) : nowa.zachowania, impulsy);
+      renderujScene(); zapiszScene();
+    } else if (b.dataset.usun) {
+      scena.sklad.splice(+b.dataset.usun, 1);
+      renderujScene(); zapiszScene();
+    }
+  });
 
   function otworzScene() {
     $('scena').hidden = false; $('wrocDoSceny').hidden = true;
@@ -429,11 +534,38 @@
     await zapiszScene();
     toast('Notatka zapisana');
   });
-  $('scenaDrukuj').addEventListener('click', function () {
+  function drukujKartySceny() {
     drukuj(blokiSkladu(scena.sklad.map(function (o) {
       return { gracz: o.gracz, kartaId: o.kartaId, zachowania: o.zachowania };
-    }), 'SCENA ' + scena.nr));
+    }), 'SCENA ' + scena.nr, scena.setup));
+  }
+  $('scenaDrukuj').addEventListener('click', async function () {
+    var fotki = await Archiwum.wg('zdjecia', 'scenaId', scena.id);
+    if (!fotki.length) { drukujKartySceny(); return; }
+    var ostatnie = fotki.sort(function (a, b) { return a.czas < b.czas ? 1 : -1; })[0];
+    wybor('Co wydrukować?', [
+      ['Ostatnie zdjęcie z podpisem i obsadą', function () { drukujZdjecie(ostatnie); }],
+      ['Karty postaci ze sceny', drukujKartySceny]
+    ]);
   });
+
+  // małe okno z kilkoma przyciskami do wyboru
+  function wybor(tytul, opcje) {
+    var o = document.createElement('div');
+    o.className = 'okno';
+    o.innerHTML = '<div class="okno-tresc"><div class="okno-gora"><h2>' + esc(tytul) + '</h2>' +
+      '<button class="przycisk-ikona" data-zamknij aria-label="Zamknij">' + Ikony.svg('x') + '</button></div>' +
+      '<div class="lista-wyboru">' + opcje.map(function (op, i) {
+        return '<button class="przycisk szeroki" data-wybor="' + i + '">' + esc(op[0]) + '</button>';
+      }).join('') + '</div></div>';
+    o.style.zIndex = 45;
+    document.body.appendChild(o);
+    o.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-wybor]');
+      if (b) { o.remove(); opcje[+b.dataset.wybor][1](); return; }
+      if (e.target === o || e.target.closest('[data-zamknij]')) o.remove();
+    });
+  }
 
   // zdjęcia
   var celZdjecia = null; // { zajeciaId, scenaId }
@@ -637,6 +769,8 @@
         html += '<div class="scena-wpis"><div class="naglowek-sceny">Scena ' + s.nr + ' · ' +
           new Date(s.start).toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' }) +
           (s.koniec ? '' : (scena && scena.id === s.id ? ' <span class="badge">trwa</span>' : ' <span class="badge">bez zakończenia</span>')) + '</div>' +
+          (s.setup && (s.setup.miejsce || s.setup.relacja) ? '<div class="sklad">' +
+            esc([s.setup.miejsce, s.setup.relacja].filter(Boolean).join(' · ')) + '</div>' : '') +
           '<div class="sklad">' + s.sklad.map(function (o) {
             return (o.gracz ? esc(o.gracz) + ': ' : '') + esc(o.karta) + (o.impulsy && o.impulsy.length ? ' (3 impulsy)' : '');
           }).join(' · ') + '</div>' +
@@ -694,13 +828,15 @@
       '<button class="przycisk-ikona" data-zamknij aria-label="Zamknij">' + Ikony.svg('x') + '</button></div>' +
       '<img src="' + url + '" alt="" style="width:100%;border-radius:12px">' +
       '<p class="opis maly">' + f.szer + '×' + f.wys + ' px · ' + Math.round(f.blob.size / 1024) + ' KB</p>' +
-      '<div class="okno-dol"><button class="przycisk niebezpieczny" data-usun-zdjecie>' + Ikony.svg('kosz') + 'Usuń zdjęcie</button></div></div>';
+      '<div class="okno-dol"><button class="przycisk glowny" data-drukuj-zdjecie>' + Ikony.svg('drukarka') + 'Drukuj z podpisem</button>' +
+      '<button class="przycisk niebezpieczny" data-usun-zdjecie>' + Ikony.svg('kosz') + 'Usuń zdjęcie</button></div></div>';
     document.body.appendChild(o);
     pokazOkno(o);
     var obs = new MutationObserver(function () {
       if (o.hidden) { URL.revokeObjectURL(url); o.remove(); obs.disconnect(); }
     });
     obs.observe(o, { attributes: true, attributeFilter: ['hidden'] });
+    o.querySelector('[data-drukuj-zdjecie]').addEventListener('click', function () { drukujZdjecie(f); });
     o.querySelector('[data-usun-zdjecie]').addEventListener('click', async function () {
       if (!window.confirm('Usunąć to zdjęcie? Tego nie da się cofnąć.')) return;
       await Archiwum.usun('zdjecia', f.id);

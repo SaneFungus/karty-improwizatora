@@ -6,10 +6,10 @@
   <title>Karty Improwizatora</title>
   <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0f1220" media="(prefers-color-scheme: dark)">
-  <link rel="manifest" href="manifest.webmanifest?v=1">
-  <link rel="icon" href="assets/ikony/favicon-32.png?v=1" sizes="32x32">
-  <link rel="apple-touch-icon" href="assets/ikony/apple-touch-icon.png?v=1">
-  <link rel="stylesheet" href="assets/style.css?v=1">
+  <link rel="manifest" href="manifest.webmanifest?v=2">
+  <link rel="icon" href="assets/ikony/favicon-32.png?v=2" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/ikony/apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="assets/style.css?v=2">
 </head>
 <body>
   <header class="naglowek">
@@ -32,6 +32,7 @@
       <div class="akcje-gora">
         <button id="losujKarte" class="przycisk glowny"><span data-ikona="losuj"></span>Losuj kartę</button>
         <button id="losujImpulsy" class="przycisk akcent"><span data-ikona="iskry"></span>3 impulsy</button>
+        <button id="nowaScena" class="przycisk caly-wiersz"><span data-ikona="graj"></span>Nowa scena (wpisz aktorów, losuj setup)</button>
       </div>
       <div class="szukaj">
         <span data-ikona="lupa"></span>
@@ -120,6 +121,7 @@
       <span id="scenaInfo"></span>
       <button id="scenaZminimalizuj" class="przycisk-ikona" aria-label="Schowaj scenę" title="Schowaj (scena trwa dalej)"><span data-ikona="w-dol"></span></button>
     </div>
+    <div id="scenaSetup" class="scena-setup"></div>
     <div id="scenaKarty" class="scena-karty"></div>
     <div class="minutnik">
       <div id="minutnikCzas" class="minutnik-czas">2:00</div>
@@ -179,10 +181,11 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="dane/karty.js?v=1"></script>
-  <script src="assets/ikony.js?v=1"></script>
-  <script src="assets/drukarka.js?v=1"></script>
-  <script src="assets/archiwum.js?v=1"></script>
-  <script src="assets/app.js?v=1"></script>
+  <script src="dane/karty.js?v=2"></script>
+  <script src="dane/setup.js?v=2"></script>
+  <script src="assets/ikony.js?v=2"></script>
+  <script src="assets/drukarka.js?v=2"></script>
+  <script src="assets/archiwum.js?v=2"></script>
+  <script src="assets/app.js?v=2"></script>
 </body>
 </html>

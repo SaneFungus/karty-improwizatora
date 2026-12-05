@@ -141,6 +141,8 @@
     return String(t || '').toLowerCase().replace(/[ąćęłńóśźż]/g, function (z) { return PL[z]; })
       .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'zajecia';
   }
+  function miejsce(s) { return (s.setup && s.setup.miejsce) || ''; }
+  function relacja(s) { return (s.setup && s.setup.relacja) || ''; }
   function dwa(n) { return String(n).padStart(2, '0'); }
   function csvPole(v) {
     v = v == null ? '' : String(v);
@@ -168,10 +170,10 @@
         var zdjSceny = zdjecia.filter(function (f) { return f.scenaId === s.id; });
         (s.sklad.length ? s.sklad : [{}]).forEach(function (o) {
           wierszeScen.push([z.data, z.nazwa, s.nr, godz(s.start), godz(s.koniec), sekundy(s.start, s.koniec),
-            o.gracz || '', o.karta || '', (o.impulsy || []).join(' | '), s.notatka || '', zdjSceny.length]);
+            o.gracz || '', o.karta || '', (o.impulsy || []).join(' | '), miejsce(s), relacja(s), s.notatka || '', zdjSceny.length]);
         });
         wpisZajec.sceny.push({
-          nr: s.nr, start: s.start, koniec: s.koniec || null, minutnikSekundy: s.minutnik || null,
+          nr: s.nr, start: s.start, koniec: s.koniec || null, minutnikSekundy: s.minutnik || null, setup: s.setup || null,
           sklad: s.sklad, notatka: s.notatka || '',
           zdjecia: zdjSceny.map(function (f) { return 'zdjecia/' + nazwaZdjecia(z, s, f); })
         });
@@ -183,14 +185,14 @@
         wierszeZdjec.push([nazwa, z.data, godz(f.czas), z.nazwa, sc ? sc.nr : '',
           sc ? sc.sklad.map(function (o) { return o.karta; }).join(' | ') : '',
           sc ? sc.sklad.map(function (o) { return o.gracz; }).filter(Boolean).join(' | ') : '',
-          sc ? (sc.notatka || '') : '', f.szer + 'x' + f.wys, Math.round(f.blob.size / 1024)]);
+          sc ? miejsce(sc) : '', sc ? relacja(sc) : '', sc ? (sc.notatka || '') : '', f.szer + 'x' + f.wys, Math.round(f.blob.size / 1024)]);
       }
       json.push(wpisZajec);
     }
     pliki.push({ nazwa: 'sceny.csv', dane: enc.encode(csv(
-      ['data', 'zajecia', 'scena', 'start', 'koniec', 'czas_s', 'gracz', 'karta', 'impulsy', 'notatka', 'liczba_zdjec'], wierszeScen)) });
+      ['data', 'zajecia', 'scena', 'start', 'koniec', 'czas_s', 'gracz', 'karta', 'impulsy', 'miejsce', 'relacja', 'notatka', 'liczba_zdjec'], wierszeScen)) });
     pliki.push({ nazwa: 'zdjecia.csv', dane: enc.encode(csv(
-      ['plik', 'data', 'godzina', 'zajecia', 'scena', 'karty', 'gracze', 'notatka', 'wymiary', 'kb'], wierszeZdjec)) });
+      ['plik', 'data', 'godzina', 'zajecia', 'scena', 'karty', 'gracze', 'miejsce', 'relacja', 'notatka', 'wymiary', 'kb'], wierszeZdjec)) });
     pliki.push({ nazwa: 'archiwum.json', dane: enc.encode(JSON.stringify({
       program: 'Karty Improwizatora', wyeksportowano: new Date().toISOString(), zajecia: json }, null, 2)) });
     pliki.push({ nazwa: 'CZYTAJ.txt', dane: enc.encode([

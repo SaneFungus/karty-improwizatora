@@ -226,6 +226,22 @@ textarea, .opcje input[type="text"], .opcje select {
 .scena-karta ol li { margin: 6px 0; }
 .scena-karty.wiele .scena-karta h3 { font-size: clamp(1.25rem, 3.5vw, 1.8rem); }
 .scena-karty.wiele .scena-karta ol { font-size: clamp(1rem, 2.4vw, 1.2rem); }
+.caly-wiersz { grid-column: 1 / -1; }
+.scena-setup { flex-shrink: 0; display: grid; gap: 6px; margin-top: 8px; }
+.setup-wiersz { display: flex; align-items: center; gap: 10px; background: var(--powierzchnia); border-radius: 14px;
+  padding: 6px 6px 6px 12px; box-shadow: var(--cien); }
+.setup-etykieta { font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--tekst-2); width: 72px; flex-shrink: 0; line-height: 1.15; }
+.setup-wartosc { flex: 1; font-weight: 700; font-size: 1.05rem; line-height: 1.25; }
+.setup-wartosc.puste { color: var(--tekst-2); font-weight: 500; }
+.mini { width: 40px; height: 40px; flex-shrink: 0; display: grid; place-items: center; border-radius: 10px;
+  border: 1px solid var(--ramka); background: var(--powierzchnia-2); color: var(--tekst-2); cursor: pointer; }
+.scena-karta-gora { display: flex; gap: 6px; align-items: center; margin-bottom: 4px; }
+.aktor { flex: 1; min-width: 0; min-height: 40px; padding: 6px 10px; border-radius: 10px; border: 1px dashed var(--ramka);
+  background: var(--powierzchnia-2); font-weight: 700; font-size: 1.05rem; }
+.aktor:focus { outline: 2px solid var(--glowny); border-style: solid; }
+.dodaj-postac { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; border-radius: var(--promien);
+  border: 2px dashed var(--ramka); background: transparent; color: var(--tekst-2); font-weight: 700; cursor: pointer; }
+.lista-wyboru { display: grid; gap: 8px; }
 .minutnik { flex-shrink: 0; text-align: center; background: var(--powierzchnia); border-radius: var(--promien); padding: 10px; box-shadow: var(--cien); }
 .minutnik-czas { font-size: clamp(2.6rem, 12vw, 5.5rem); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
 .minutnik-czas.koniec { color: var(--niebezpieczny); animation: miganie 1s steps(2) infinite; }
