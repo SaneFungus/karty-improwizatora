@@ -945,6 +945,7 @@
     if (!f) return;
     var o = document.createElement('div');
     o.className = 'okno';
+    o.setAttribute('data-prywatne', ''); // zdjęcie studentów: tryb recenzenta nie zapisze tekstu
     var url = URL.createObjectURL(f.blob);
     o.innerHTML = '<div class="okno-tresc"><div class="okno-gora"><div><span class="etykieta">Zdjęcie ' + f.nrZdjecia + '</span>' +
       '<h2>' + new Date(f.czas).toLocaleString('pl-PL') + '</h2></div>' +
@@ -995,6 +996,43 @@
   renderujKategorieGrupy();
   $('poleImiona').value = czytaj('grupaImiona', '');
   odswiezDrukarke();
+
+  // ---------- wersja i tryb recenzenta ----------
+  // Numer wersji bierzemy z adresu tego skryptu (?v=N, podbija go narzedzia/bump-wersji.py).
+  var WERSJA = ((document.currentScript && document.currentScript.src || '').match(/[?&]v=(\d+)/) || [])[1] || '?';
+  $('app-version-btn').textContent = 'v' + WERSJA;
+  $('app-version-btn').addEventListener('click', function (e) {
+    if (e.defaultPrevented) return; // puszczenie palca po przytrzymaniu (tryb recenzenta)
+    toast('Karty Improwizatora, wersja ' + WERSJA);
+  });
+
+  // Uwagi z testów: przytrzymaj numer wersji 3 s, dopisz ?review=1 do adresu albo Ctrl+Shift+. na komputerze.
+  if (window.initReviewerOverlay) {
+    window.initReviewerOverlay({
+      appName: 'Karty Improwizatora',
+      appVersion: WERSJA,
+      storagePrefix: 'ki_recenzent',
+      triggerSelector: '#app-version-btn',
+      privateSelector: '[data-prywatne]',
+      bottomOffsetPx: 64, // nad dolną nawigacją (Karty / Grupa / Archiwum)
+      getAppContext: function () {
+        var aktywny = document.querySelector('.widok.aktywny');
+        var naScenie = scena && !$('scena').hidden;
+        var okna = Array.prototype.map.call(document.querySelectorAll('.okno:not([hidden])'), function (el) {
+          if (el.id === 'oknoKarty' && okno.karta) return 'karta ' + klucz(okno.karta) + (okno.impulsy ? ' (3 impulsy)' : '');
+          return el.id || 'okno';
+        });
+        return {
+          view: naScenie ? 'scena' : (aktywny ? aktywny.id.replace('widok-', '') : ''),
+          subview: naScenie ? scena.sklad.length + ' os. w obsadzie' : '',
+          modals: okna,
+          talia: biezaca.id,
+          motyw: document.documentElement.getAttribute('data-motyw') || 'systemowy',
+          filtr: stan.kategoria !== 'all' ? stan.kategoria : ''
+        };
+      }
+    });
+  }
 
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     navigator.serviceWorker.register('sw.js').catch(function () { /* bez trybu offline */ });

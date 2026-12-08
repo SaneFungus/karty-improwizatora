@@ -66,6 +66,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .naglowek-tytul { flex: 1; min-width: 0; }
 .naglowek-tytul h1 { font-size: 1.1rem; font-weight: 800; }
 .naglowek-tytul p { margin: 0; font-size: .8rem; color: var(--tekst-2); }
+/* numer wersji; przytrzymanie 3 s włącza tryb recenzenta (assets/reviewer-overlay.js) */
+/* mały w tekście, ale pole dotyku ok. 44 px dzięki paddingowi i ujemnym marginesom */
+.wersja { position: relative; padding: 14px 12px; margin: -14px -12px -14px -12px; border: 0; background: none;
+  cursor: pointer; color: inherit; font: inherit; -webkit-user-select: none; user-select: none;
+  -webkit-touch-callout: none; touch-action: manipulation; }
 
 main { max-width: 1100px; margin: 0 auto; padding: 14px; }
 .widok { display: none; }
