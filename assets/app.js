@@ -2,13 +2,25 @@
 (function () {
   'use strict';
 
-  var KARTY = window.KARTY || [];
-  var KATEGORIE = {
-    status: 'Status',
-    archetype: 'Archetypy i cechy',
-    relation: 'Relacje i intencje',
-    seduction: 'Uwodzenie'
-  };
+  // ---------- talie kart ----------
+  // Każda talia to osobny plik w dane/talie/ (dopisuje się do window.TALIE).
+  // KARTY i KATEGORIE to zawsze bieżąca talia; karta pamięta, z której talii jest (k.talia).
+  var TALIE = (window.TALIE || []).filter(function (t) { return t && t.karty && t.karty.length; });
+  TALIE.forEach(function (t) { t.karty.forEach(function (k) { k.talia = t.id; }); });
+  function znajdzTalie(id) { return TALIE.find(function (t) { return t.id === id; }); }
+  var biezaca, KARTY, KATEGORIE;
+  function ustawTalie(id) {
+    biezaca = znajdzTalie(id) || TALIE[0];
+    KARTY = biezaca.karty;
+    KATEGORIE = biezaca.kategorie || {};
+  }
+  function nazwaKategorii(k) {
+    var t = znajdzTalie(k.talia) || biezaca;
+    return (t.kategorie || {})[k.kategoria] || k.kategoria || '';
+  }
+  function nazwaTalii(k) { var t = znajdzTalie(k.talia); return t ? t.nazwa : ''; }
+  function klucz(k) { return k.talia + ':' + k.id; }
+  ustawTalie(czytaj('talia', null));
 
   // ---------- pomocnicze ----------
   function $(id) { return document.getElementById(id); }
@@ -27,7 +39,11 @@
     for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
     return a;
   }
-  function karta(id) { return KARTY.find(function (k) { return k.id === id; }); }
+  // Bez podanej talii szuka w bieżącej.
+  function karta(id, taliaId) {
+    var t = taliaId ? znajdzTalie(taliaId) : biezaca;
+    return t ? t.karty.find(function (k) { return k.id === id; }) : undefined;
+  }
   function dzis() {
     var d = new Date();
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -85,12 +101,35 @@
   });
 
   // ================= KARTY =================
-  var stan = { kategoria: 'all', szukaj: '', ulubione: czytaj('ulubione', []) };
+  // Ulubione zapisane jako "talia:id"; stare wpisy (samo id) pochodzą z talii Stanisławskiego.
+  var stan = {
+    kategoria: 'all', szukaj: '',
+    ulubione: czytaj('ulubione', []).map(function (x) { return x.indexOf(':') < 0 ? 'stanislawski:' + x : x; })
+  };
+  function ulubiona(k) { return stan.ulubione.indexOf(klucz(k)) >= 0; }
+
+  function renderujTalie() {
+    $('talie').hidden = TALIE.length < 2;
+    $('talie').innerHTML = TALIE.map(function (t) {
+      return '<button data-talia="' + esc(t.id) + '" class="' + (t === biezaca ? 'aktywny' : '') + '">' + esc(t.nazwa) + '</button>';
+    }).join('');
+    $('naglowekTalia').textContent = biezaca.nazwa;
+    $('grupaEtykieta').textContent = TALIE.length < 2 ? 'Karty z kategorii' : 'Karty z talii ' + biezaca.nazwa + ', kategoria';
+  }
+  $('talie').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-talia]'); if (!b || b.dataset.talia === biezaca.id) return;
+    ustawTalie(b.dataset.talia);
+    zapamietaj('talia', biezaca.id);
+    stan.kategoria = 'all';
+    renderujTalie(); renderujFiltry(); renderujKarty(); renderujKategorieGrupy();
+    toast('Talia: ' + biezaca.nazwa);
+  });
 
   function renderujFiltry() {
     var f = [['all', 'Wszystkie (' + KARTY.length + ')']];
-    Object.keys(KATEGORIE).forEach(function (k) { f.push([k, KATEGORIE[k]]); });
-    f.push(['ulubione', '★ Ulubione (' + stan.ulubione.length + ')']);
+    var kategorie = Object.keys(KATEGORIE);
+    if (kategorie.length > 1) kategorie.forEach(function (k) { f.push([k, KATEGORIE[k]]); });
+    f.push(['ulubione', '★ Ulubione (' + KARTY.filter(ulubiona).length + ')']);
     $('filtry').innerHTML = f.map(function (p) {
       return '<button data-kat="' + p[0] + '" class="' + (stan.kategoria === p[0] ? 'aktywny' : '') + '">' + esc(p[1]) + '</button>';
     }).join('');
@@ -110,11 +149,11 @@
   function przefiltrowane() {
     var q = stan.szukaj.trim().toLowerCase();
     return KARTY.filter(function (k) {
-      if (stan.kategoria === 'ulubione' && stan.ulubione.indexOf(k.id) < 0) return false;
+      if (stan.kategoria === 'ulubione' && !ulubiona(k)) return false;
       if (stan.kategoria !== 'all' && stan.kategoria !== 'ulubione' && k.kategoria !== stan.kategoria) return false;
       if (!q) return true;
-      return k.tytul.toLowerCase().indexOf(q) >= 0 || k.podtytul.toLowerCase().indexOf(q) >= 0 ||
-        k.zachowania.some(function (z) { return z.toLowerCase().indexOf(q) >= 0; });
+      var pola = [k.tytul, k.podtytul, k.podpis].concat(k.zachowania, (k.przed || []).concat(k.po || []).map(function (s) { return s.tekst; }));
+      return pola.some(function (z) { return z && z.toLowerCase().indexOf(q) >= 0; });
     });
   }
 
@@ -129,11 +168,11 @@
         var pasujace = k.zachowania.filter(function (z) { return z.toLowerCase().indexOf(q) >= 0; });
         if (pasujace.length) pokaz = pasujace;
       }
-      var ul = stan.ulubione.indexOf(k.id) >= 0;
+      var ul = ulubiona(k);
       return '<article class="karta kat-' + k.kategoria + '" data-id="' + k.id + '" tabindex="0">' +
-        '<span class="etykieta">' + esc(KATEGORIE[k.kategoria] || k.kategoria) + '</span>' +
+        '<span class="etykieta">' + esc(nazwaKategorii(k)) + '</span>' +
         '<h3>' + podswietl(k.tytul, q) + '</h3>' +
-        '<button class="gwiazdka' + (ul ? ' wl' : '') + '" data-ulubiona="' + k.id + '" aria-label="' +
+        '<button class="gwiazdka' + (ul ? ' wl' : '') + '" data-ulubiona="' + esc(klucz(k)) + '" aria-label="' +
         (ul ? 'Usuń z ulubionych' : 'Dodaj do ulubionych') + '">' + Ikony.svg('gwiazda') + '</button>' +
         '<ul>' + pokaz.slice(0, 5).map(function (z) { return '<li>' + podswietl(z, q) + '</li>'; }).join('') + '</ul>' +
         '<div class="stopka">' + k.zachowania.length + ' zachowań · otwórz kartę</div></article>';
@@ -162,6 +201,18 @@
   // ---------- okno karty ----------
   var okno = { karta: null, zachowania: [], impulsy: false };
 
+  // Cała karta Stanisławskiego ma podtytuł-polecenie ("Aby mieć WYSOKI STATUS"); inne talie – sam tytuł.
+  function tytulKarty(k, impulsy) { return impulsy ? k.tytul : (k.podtytul || k.tytul); }
+  function sekcjeHtml(sekcje) {
+    if (!sekcje || !sekcje.length) return '';
+    return '<dl class="sekcje-karty">' + sekcje.map(function (s) {
+      return '<dt>' + esc(s.nazwa) + '</dt><dd>' + esc(s.tekst) + '</dd>';
+    }).join('') + '</dl>';
+  }
+  function sekcjeTekst(sekcje) {
+    return (sekcje || []).map(function (s) { return s.nazwa + ': ' + s.tekst; });
+  }
+
   function otworzKarte(id, impulsy) {
     var k = karta(id); if (!k) return;
     okno.karta = k;
@@ -169,8 +220,13 @@
     okno.zachowania = impulsy ? tasuj(k.zachowania).slice(0, 3) : k.zachowania.slice();
     var tresc = $('oknoKarty').querySelector('.okno-tresc');
     tresc.className = 'okno-tresc kat-' + k.kategoria;
-    $('oknoKategoria').textContent = impulsy ? '3 impulsy · ' + (KATEGORIE[k.kategoria] || '') : (KATEGORIE[k.kategoria] || '');
-    $('oknoTytul').textContent = impulsy ? k.tytul : k.podtytul;
+    $('oknoKategoria').textContent = (impulsy ? '3 impulsy · ' : '') + nazwaKategorii(k);
+    $('oknoTytul').textContent = tytulKarty(k, impulsy);
+    $('oknoPodpis').textContent = k.podpis || '';
+    $('oknoPodpis').hidden = !k.podpis;
+    // pola karty (np. funkcja, filtr) tylko przy całej karcie; 3 impulsy to sama lista
+    $('oknoPrzed').innerHTML = impulsy ? '' : sekcjeHtml(k.przed);
+    $('oknoPo').innerHTML = impulsy ? '' : sekcjeHtml(k.po);
     var lista = $('oknoLista');
     lista.className = 'lista-zachowan' + (impulsy ? ' impulsy' : '');
     lista.innerHTML = okno.zachowania.map(function (z) { return '<li>' + esc(z) + '</li>'; }).join('');
@@ -187,15 +243,18 @@
     otworzKarte(losowy(inne).id, okno.impulsy);
   });
   $('oknoKopiuj').addEventListener('click', function () {
-    var tekst = $('oknoTytul').textContent + '\n\n' + okno.zachowania.map(function (z) { return '• ' + z; }).join('\n');
-    kopiuj(tekst);
+    var k = okno.karta, czesci = [tytulKarty(k, okno.impulsy) + (k.podpis ? ' (' + k.podpis + ')' : '')];
+    if (!okno.impulsy && k.przed && k.przed.length) czesci.push(sekcjeTekst(k.przed).join('\n'));
+    czesci.push(okno.zachowania.map(function (z) { return '• ' + z; }).join('\n'));
+    if (!okno.impulsy && k.po && k.po.length) czesci.push(sekcjeTekst(k.po).join('\n'));
+    kopiuj(czesci.join('\n\n'));
   });
   $('oknoDrukuj').addEventListener('click', function () {
     drukuj(blokiKarty(okno.karta, okno.zachowania, okno.impulsy));
   });
   $('oknoScena').addEventListener('click', function () {
     ukryjOkno($('oknoKarty'));
-    zacznijScene([{ gracz: '', kartaId: okno.karta.id, zachowania: okno.zachowania, impulsy: okno.impulsy }]);
+    zacznijScene([{ gracz: '', kartaId: okno.karta.id, talia: okno.karta.talia, zachowania: okno.zachowania, impulsy: okno.impulsy }]);
   });
   $('losujKarte').addEventListener('click', function () { otworzKarte(losowy(KARTY).id); });
   $('losujImpulsy').addEventListener('click', function () { otworzKarte(losowy(KARTY).id, true); });
@@ -224,14 +283,18 @@
   }
 
   function blokiKarty(k, zachowania, impulsy) {
-    return [
-      { typ: 'maly', tekst: (impulsy ? '3 IMPULSY · ' : '') + (KATEGORIE[k.kategoria] || '').toUpperCase() },
-      { typ: 'tytul', tekst: impulsy ? k.tytul : k.podtytul },
-      { typ: 'linia' },
-      { typ: 'lista', elementy: zachowania, numerowana: true },
-      { typ: 'odstep', h: 6 },
-      { typ: 'maly', tekst: 'Fastfood Stanisławski · ' + stopkaWydruku() }
+    var b = [
+      { typ: 'maly', tekst: (impulsy ? '3 IMPULSY · ' : '') + nazwaKategorii(k).toUpperCase() },
+      { typ: 'tytul', tekst: tytulKarty(k, impulsy) }
     ];
+    if (k.podpis) b.push({ typ: 'maly', tekst: k.podpis });
+    b.push({ typ: 'linia' });
+    if (!impulsy) sekcjeTekst(k.przed).forEach(function (t) { b.push({ typ: 'tekst', tekst: t }); });
+    b.push({ typ: 'lista', elementy: zachowania, numerowana: true });
+    if (!impulsy) sekcjeTekst(k.po).forEach(function (t) { b.push({ typ: 'tekst', tekst: t }); });
+    b.push({ typ: 'odstep', h: 6 });
+    b.push({ typ: 'maly', tekst: nazwaTalii(k) + ' · ' + stopkaWydruku() });
+    return b;
   }
 
   function blokiSetupu(setup, sklad) {
@@ -276,7 +339,7 @@
     b = b.concat(blokiSetupu(setup, sklad));
     if (setup && (setup.miejsce || setup.relacja)) b.push({ typ: 'linia' });
     sklad.forEach(function (o, i) {
-      var k = karta(o.kartaId);
+      var k = karta(o.kartaId, o.talia);
       if (i > 0) b.push({ typ: 'ciecie' });
       if (o.gracz) b.push({ typ: 'podtytul', tekst: o.gracz });
       if (o.rola) b.push({ typ: 'maly', tekst: 'ROLA: ' + o.rola.toUpperCase() });
@@ -398,7 +461,7 @@
     scena = {
       id: Archiwum.noweId('s'), zajeciaId: z.id, nr: nr, start: new Date().toISOString(), koniec: null,
       minutnik: null, notatka: '', setup: { miejsce: '', relacja: '', napiecie: '', liczba: 0, miejsceZRelacji: false },
-      sklad: sklad.map(function (o) { return pozycjaSkladu(o.gracz, o.kartaId, o.zachowania, o.impulsy); })
+      sklad: sklad.map(function (o) { return pozycjaSkladu(o.gracz, karta(o.kartaId, o.talia), o.zachowania, o.impulsy); })
     };
     await zapiszScene();
     scena._zajecia = z;
@@ -417,10 +480,9 @@
     return Archiwum.zapisz('sceny', kopia);
   }
 
-  function pozycjaSkladu(gracz, kartaId, zachowania, impulsy) {
-    var k = karta(kartaId);
+  function pozycjaSkladu(gracz, k, zachowania, impulsy) {
     return {
-      gracz: gracz || '', kartaId: k.id, karta: k.tytul, kategoria: k.kategoria,
+      gracz: gracz || '', talia: k.talia, kartaId: k.id, karta: k.tytul, kategoria: k.kategoria,
       impulsy: impulsy ? zachowania.slice() : [], calaKarta: !impulsy, zachowania: zachowania.slice()
     };
   }
@@ -537,18 +599,18 @@
   $('scenaKarty').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     if (b.id === 'dodajPostac') {
-      var zajete = scena.sklad.map(function (o) { return o.kartaId; });
-      var wolne = KARTY.filter(function (k) { return zajete.indexOf(k.id) < 0; });
+      var zajete = scena.sklad.map(function (o) { return o.talia + ':' + o.kartaId; });
+      var wolne = KARTY.filter(function (k) { return zajete.indexOf(klucz(k)) < 0; });
       var k = losowy(wolne.length ? wolne : KARTY);
-      scena.sklad.push(pozycjaSkladu('', k.id, tasuj(k.zachowania).slice(0, 3), true));
+      scena.sklad.push(pozycjaSkladu('', k, tasuj(k.zachowania).slice(0, 3), true));
       renderujScene(); zapiszScene();
       var pola = $('scenaKarty').querySelectorAll('.aktor');
       pola[pola.length - 1].focus();
     } else if (b.dataset.zmien) {
       var i = +b.dataset.zmien, o = scena.sklad[i];
-      var nowa = losujInne(KARTY, karta(o.kartaId));
+      var nowa = losujInne(KARTY, karta(o.kartaId, o.talia));
       var impulsy = !o.calaKarta;
-      scena.sklad[i] = Object.assign(pozycjaSkladu(o.gracz, nowa.id, impulsy ? tasuj(nowa.zachowania).slice(0, 3) : nowa.zachowania, impulsy),
+      scena.sklad[i] = Object.assign(pozycjaSkladu(o.gracz, nowa, impulsy ? tasuj(nowa.zachowania).slice(0, 3) : nowa.zachowania, impulsy),
         { rola: o.rola, napiecie: o.napiecie });
       renderujScene(); zapiszScene();
     } else if (b.dataset.usun) {
@@ -592,7 +654,7 @@
   });
   function drukujKartySceny() {
     drukuj(blokiSkladu(scena.sklad.map(function (o) {
-      return { gracz: o.gracz, kartaId: o.kartaId, zachowania: o.zachowania, rola: o.rola, napiecie: o.napiecie };
+      return { gracz: o.gracz, talia: o.talia, kartaId: o.kartaId, zachowania: o.zachowania, rola: o.rola, napiecie: o.napiecie };
     }), 'SCENA ' + scena.nr, scena.setup));
   }
   $('scenaDrukuj').addEventListener('click', async function () {
@@ -734,6 +796,7 @@
     opcje.push(['ulubione', 'Ulubione']);
     $('grupaKategoria').innerHTML = opcje.map(function (o) { return '<option value="' + o[0] + '">' + esc(o[1]) + '</option>'; }).join('');
     $('grupaKategoria').value = czytaj('grupaKategoria', 'all');
+    if (!$('grupaKategoria').value) $('grupaKategoria').value = 'all'; // kategoria z innej talii
   }
 
   function graczeZPola() {
@@ -753,21 +816,24 @@
     zapamietaj('grupaImiona', $('poleImiona').value); zapamietaj('grupaKategoria', kat);
     var pula = KARTY.filter(function (k) {
       if (kat === 'all') return true;
-      if (kat === 'ulubione') return stan.ulubione.indexOf(k.id) >= 0;
+      if (kat === 'ulubione') return ulubiona(k);
       return k.kategoria === kat;
     });
     if (!pula.length) { toast('Brak kart w tej kategorii'); return; }
-    var talia = [], wynik = [];
+    // pary statusowe zawsze z kart Stanisławskiego, niezależnie od bieżącej talii
+    var wysoki = karta('wysoki-status', 'stanislawski'), niski = karta('niski-status', 'stanislawski');
+    if (pary && !(wysoki && niski)) { toast('Brak kart statusu'); return; }
+    var stos = [], wynik = [];
     gracze.forEach(function (g, i) {
       var k;
       if (pary) {
-        if (i % 2 === 0) k = losowy([karta('wysoki-status'), karta('niski-status')]);
-        else k = wynik[i - 1].kartaId === 'wysoki-status' ? karta('niski-status') : karta('wysoki-status');
+        if (i % 2 === 0) k = losowy([wysoki, niski]);
+        else k = wynik[i - 1].kartaId === 'wysoki-status' ? niski : wysoki;
       } else {
-        if (!talia.length) talia = tasuj(pula);
-        k = talia.pop();
+        if (!stos.length) stos = tasuj(pula);
+        k = stos.pop();
       }
-      wynik.push({ gracz: g, kartaId: k.id, impulsy: impulsy, zachowania: impulsy ? tasuj(k.zachowania).slice(0, 3) : k.zachowania.slice() });
+      wynik.push({ gracz: g, talia: k.talia, kartaId: k.id, impulsy: impulsy, zachowania: impulsy ? tasuj(k.zachowania).slice(0, 3) : k.zachowania.slice() });
     });
     wynikGrupy = wynik;
     renderujGrupe();
@@ -775,7 +841,7 @@
 
   function renderujGrupe() {
     $('wynikGrupy').innerHTML = wynikGrupy.map(function (w) {
-      var k = karta(w.kartaId);
+      var k = karta(w.kartaId, w.talia);
       var lista = w.impulsy ? '<ol>' + w.zachowania.map(function (z) { return '<li>' + esc(z) + '</li>'; }).join('') + '</ol>' : '';
       return '<div class="los kat-' + k.kategoria + '"><div class="kto">' + esc(w.gracz) + '</div>' +
         '<div class="co">' + esc(k.tytul) + '</div>' + lista + '</div>';
@@ -923,6 +989,7 @@
   // ================= START =================
   Ikony.wstaw();
   ustawMotyw(czytaj('motyw', null));
+  renderujTalie();
   renderujFiltry();
   renderujKarty();
   renderujKategorieGrupy();

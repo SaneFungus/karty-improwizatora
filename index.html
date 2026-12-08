@@ -6,17 +6,17 @@
   <title>Karty Improwizatora</title>
   <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0f1220" media="(prefers-color-scheme: dark)">
-  <link rel="manifest" href="manifest.webmanifest?v=3">
-  <link rel="icon" href="assets/ikony/favicon-32.png?v=3" sizes="32x32">
-  <link rel="apple-touch-icon" href="assets/ikony/apple-touch-icon.png?v=3">
-  <link rel="stylesheet" href="assets/style.css?v=3">
+  <link rel="manifest" href="manifest.webmanifest?v=4">
+  <link rel="icon" href="assets/ikony/favicon-32.png?v=4" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/ikony/apple-touch-icon.png?v=4">
+  <link rel="stylesheet" href="assets/style.css?v=4">
 </head>
 <body>
   <header class="naglowek">
     <div class="logo" aria-hidden="true"><span data-ikona="maska"></span></div>
     <div class="naglowek-tytul">
       <h1>Karty Improwizatora</h1>
-      <p>Fastfood Stanisławski</p>
+      <p id="naglowekTalia">Fastfood Stanisławski</p>
     </div>
     <button id="przyciskDrukarka" class="przycisk-ikona" aria-label="Drukarka" title="Drukarka">
       <span data-ikona="drukarka"></span><span class="kropka" id="kropkaDrukarki"></span>
@@ -29,6 +29,7 @@
   <main>
     <!-- ===== KARTY ===== -->
     <section id="widok-karty" class="widok aktywny">
+      <div id="talie" class="filtry talie" role="tablist" aria-label="Talia kart" hidden></div>
       <div class="akcje-gora">
         <button id="losujKarte" class="przycisk glowny"><span data-ikona="losuj"></span>Losuj kartę</button>
         <button id="losujImpulsy" class="przycisk akcent"><span data-ikona="iskry"></span>3 impulsy</button>
@@ -53,7 +54,7 @@
       <p class="opis">Wpisz imiona (każde w osobnej linii) albo samą liczbę osób. Każdy dostanie inną kartę.</p>
       <textarea id="poleImiona" rows="6" placeholder="Ania&#10;Bartek&#10;Celina&#10;… albo np. 6"></textarea>
       <div class="opcje">
-        <label>Karty z kategorii
+        <label><span id="grupaEtykieta">Karty z kategorii</span>
           <select id="grupaKategoria"></select>
         </label>
         <label class="zaznacz"><input type="checkbox" id="grupaPary"> Pary: wysoki i niski status</label>
@@ -101,10 +102,13 @@
         <div>
           <span id="oknoKategoria" class="etykieta"></span>
           <h2 id="oknoTytul"></h2>
+          <p id="oknoPodpis" class="okno-podpis" hidden></p>
         </div>
         <button class="przycisk-ikona zamknij" data-zamknij aria-label="Zamknij"><span data-ikona="x"></span></button>
       </div>
+      <div id="oknoPrzed"></div>
       <ol id="oknoLista" class="lista-zachowan"></ol>
+      <div id="oknoPo"></div>
       <div class="okno-dol">
         <button id="oknoScena" class="przycisk glowny"><span data-ikona="graj"></span>Zagraj scenę</button>
         <button id="oknoImpulsy" class="przycisk akcent"><span data-ikona="iskry"></span>3 impulsy</button>
@@ -181,11 +185,12 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="dane/karty.js?v=3"></script>
-  <script src="dane/setup.js?v=3"></script>
-  <script src="assets/ikony.js?v=3"></script>
-  <script src="assets/drukarka.js?v=3"></script>
-  <script src="assets/archiwum.js?v=3"></script>
-  <script src="assets/app.js?v=3"></script>
+  <script src="dane/talie/stanislawski.js?v=4"></script>
+  <script src="dane/talie/meyerhold.js?v=4"></script>
+  <script src="dane/setup.js?v=4"></script>
+  <script src="assets/ikony.js?v=4"></script>
+  <script src="assets/drukarka.js?v=4"></script>
+  <script src="assets/archiwum.js?v=4"></script>
+  <script src="assets/app.js?v=4"></script>
 </body>
 </html>

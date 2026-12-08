@@ -17,6 +17,7 @@
   --k-archetype: #6d28d9;
   --k-relation: #e11d48;
   --k-seduction: #c026d3;
+  --k-emploi: #0f766e;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -24,7 +25,7 @@
     --tlo: #0f1220; --powierzchnia: #171b2e; --powierzchnia-2: #1f2440; --ramka: #2b3152;
     --tekst: #eef0f8; --tekst-2: #a2a8c3; --glowny: #6366f1; --akcent: #fbbf24; --akcent-tlo: #3b2a0a;
     --niebezpieczny: #fb7185; --cien: 0 1px 2px rgba(0,0,0,.3);
-    --k-status: #fbbf24; --k-archetype: #a78bfa; --k-relation: #fb7185; --k-seduction: #e879f9;
+    --k-status: #fbbf24; --k-archetype: #a78bfa; --k-relation: #fb7185; --k-seduction: #e879f9; --k-emploi: #2dd4bf;
     color-scheme: dark;
   }
 }
@@ -32,7 +33,7 @@
   --tlo: #0f1220; --powierzchnia: #171b2e; --powierzchnia-2: #1f2440; --ramka: #2b3152;
   --tekst: #eef0f8; --tekst-2: #a2a8c3; --glowny: #6366f1; --akcent: #fbbf24; --akcent-tlo: #3b2a0a;
   --niebezpieczny: #fb7185; --cien: 0 1px 2px rgba(0,0,0,.3);
-  --k-status: #fbbf24; --k-archetype: #a78bfa; --k-relation: #fb7185; --k-seduction: #e879f9;
+  --k-status: #fbbf24; --k-archetype: #a78bfa; --k-relation: #fb7185; --k-seduction: #e879f9; --k-emploi: #2dd4bf;
   color-scheme: dark;
 }
 
@@ -112,6 +113,13 @@ main { max-width: 1100px; margin: 0 auto; padding: 14px; }
   border: 1px solid var(--ramka); background: var(--powierzchnia); color: var(--tekst-2); font-weight: 600; cursor: pointer;
 }
 .filtry button.aktywny { background: var(--tekst); color: var(--tlo); border-color: var(--tekst); }
+.filtry.talie { padding-top: 0; margin-bottom: 12px; }
+.filtry.talie button.aktywny { background: var(--glowny); border-color: var(--glowny); color: #fff; }
+.okno-podpis { margin: 2px 0 0; font-size: .85rem; font-style: italic; color: var(--tekst-2); }
+.sekcje-karty { margin: 0 0 12px; display: grid; gap: 8px; }
+#oknoPo .sekcje-karty { margin: 12px 0 0; }
+.sekcje-karty dt { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--kolor-kat, var(--glowny)); }
+.sekcje-karty dd { margin: 2px 0 0; }
 .licznik { font-size: .85rem; color: var(--tekst-2); margin: 6px 0 10px; }
 
 /* Siatka kart */
@@ -137,6 +145,7 @@ mark { background: #fde68a; color: #111; border-radius: 3px; padding: 0 1px; }
 .kat-archetype { --kolor-kat: var(--k-archetype); }
 .kat-relation { --kolor-kat: var(--k-relation); }
 .kat-seduction { --kolor-kat: var(--k-seduction); }
+.kat-emploi { --kolor-kat: var(--k-emploi); }
 .kat-wlasna { --kolor-kat: var(--glowny); }
 .pusto { text-align: center; padding: 40px 0; color: var(--tekst-2); }
 

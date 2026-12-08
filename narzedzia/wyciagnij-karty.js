@@ -1,4 +1,4 @@
-// Wyciąga karty z oryginalnej aplikacji (zrodlo/oryginal.html) do dane/karty.js.
+// Wyciąga karty z oryginalnej aplikacji (zrodlo/oryginal.html) do talii dane/talie/stanislawski.js.
 // Użycie (z katalogu projektu):
 //   node narzedzia/wyciagnij-karty.js            podgląd, nic nie zapisuje
 //   node narzedzia/wyciagnij-karty.js --zapisz   zapis
@@ -8,7 +8,7 @@ const path = require('path');
 
 const KATALOG = path.join(__dirname, '..');
 const ZRODLO = path.join(KATALOG, 'zrodlo', 'oryginal.html');
-const CEL = path.join(KATALOG, 'dane', 'karty.js');
+const CEL = path.join(KATALOG, 'dane', 'talie', 'stanislawski.js');
 
 const html = fs.readFileSync(ZRODLO, 'utf8');
 const start = html.indexOf('const CARDS_DATA = [');
@@ -46,8 +46,22 @@ if (!process.argv.includes('--zapisz')) {
   process.exit(0);
 }
 
-const tresc = '// Karty wyciągnięte z zrodlo/oryginal.html (narzedzia/wyciagnij-karty.js).\n' +
-  '// Źródło treści: materiał „Fastfood Stanisławski – Karty”.\n' +
-  'window.KARTY = ' + JSON.stringify(wynik, null, 2) + ';\n';
+const talia = {
+  id: 'stanislawski',
+  nazwa: 'Fastfood Stanisławski',
+  opis: 'Listy zachowań: status, relacje i intencje, archetypy i cechy.',
+  zrodlo: 'K. Johnstone, listy Fast-food Stanisławski (Impro for Storytellers); polski materiał z zajęć',
+  status: 'prawa do treści do ustalenia (przekład aneksu Johnstone\'a)',
+  kategorie: {
+    status: 'Status',
+    archetype: 'Archetypy i cechy',
+    relation: 'Relacje i intencje',
+    seduction: 'Uwodzenie'
+  },
+  karty: wynik
+};
+const tresc = '// Talia wyciągnięta z zrodlo/oryginal.html (narzedzia/wyciagnij-karty.js). Nie edytuj ręcznie.\n' +
+  '// Źródło treści: materiał Fastfood Stanisławski – Karty.\n' +
+  '(window.TALIE = window.TALIE || []).push(' + JSON.stringify(talia, null, 2) + ');\n';
 fs.writeFileSync(CEL, tresc, { encoding: 'utf8' });
 console.log('Zapisano.');

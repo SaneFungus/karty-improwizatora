@@ -179,7 +179,7 @@
         (s.sklad.length ? s.sklad : [{}]).forEach(function (o) {
           wierszeScen.push([z.data, z.nazwa, s.nr, godz(s.start), godz(s.koniec), sekundy(s.start, s.koniec),
             o.gracz || '', o.karta || '', (o.impulsy || []).join(' | '), miejsce(s), relacja(s), o.rola || '',
-            opisNapiecia(s.setup, s.sklad), s.notatka || '', zdjSceny.length]);
+            opisNapiecia(s.setup, s.sklad), s.notatka || '', zdjSceny.length, o.karta ? (o.talia || 'stanislawski') : '']);
         });
         wpisZajec.sceny.push({
           nr: s.nr, start: s.start, koniec: s.koniec || null, minutnikSekundy: s.minutnik || null, setup: s.setup || null,
@@ -199,7 +199,7 @@
       json.push(wpisZajec);
     }
     pliki.push({ nazwa: 'sceny.csv', dane: enc.encode(csv(
-      ['data', 'zajecia', 'scena', 'start', 'koniec', 'czas_s', 'gracz', 'karta', 'impulsy', 'miejsce', 'relacja', 'rola', 'napiecie', 'notatka', 'liczba_zdjec'], wierszeScen)) });
+      ['data', 'zajecia', 'scena', 'start', 'koniec', 'czas_s', 'gracz', 'karta', 'impulsy', 'miejsce', 'relacja', 'rola', 'napiecie', 'notatka', 'liczba_zdjec', 'talia'], wierszeScen)) });
     pliki.push({ nazwa: 'zdjecia.csv', dane: enc.encode(csv(
       ['plik', 'data', 'godzina', 'zajecia', 'scena', 'karty', 'gracze', 'miejsce', 'relacja', 'napiecie', 'notatka', 'wymiary', 'kb'], wierszeZdjec)) });
     pliki.push({ nazwa: 'archiwum.json', dane: enc.encode(JSON.stringify({
@@ -209,7 +209,8 @@
       '',
       'zdjecia/      zdjęcia; nazwa = data_zajecia_sNumerSceny_numerZdjecia.jpg',
       'sceny.csv     jedna linia na osobę w scenie: karta, impulsy, czas trwania, notatka,',
-      '              setup: miejsce, relacja, rola tej osoby, napięcie (sceny od 4 osób)',
+      '              setup: miejsce, relacja, rola tej osoby, napięcie (sceny od 4 osób),',
+      '              talia, z której była karta (np. stanislawski, meyerhold)',
       'zdjecia.csv   jedna linia na zdjęcie, z opisem sceny',
       'archiwum.json to samo w formie do dalszej obróbki',
       '',
