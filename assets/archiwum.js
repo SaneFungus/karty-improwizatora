@@ -143,6 +143,14 @@
   }
   function miejsce(s) { return (s.setup && s.setup.miejsce) || ''; }
   function relacja(s) { return (s.setup && s.setup.relacja) || ''; }
+  // Napięcie w scenie grupowej: 'Ania i Bartek: mają wspólny sekret'.
+  // Imiona brane z bieżącej obsady (postaci z o.napiecie); bez imienia – 'postać N'.
+  function opisNapiecia(setup, sklad) {
+    if (!setup || !setup.napiecie) return '';
+    var kto = [];
+    (sklad || []).forEach(function (o, i) { if (o.napiecie) kto.push(o.gracz || 'postać ' + (i + 1)); });
+    return (kto.length ? kto.join(' i ') + ': ' : '') + setup.napiecie;
+  }
   function dwa(n) { return String(n).padStart(2, '0'); }
   function csvPole(v) {
     v = v == null ? '' : String(v);
@@ -170,7 +178,8 @@
         var zdjSceny = zdjecia.filter(function (f) { return f.scenaId === s.id; });
         (s.sklad.length ? s.sklad : [{}]).forEach(function (o) {
           wierszeScen.push([z.data, z.nazwa, s.nr, godz(s.start), godz(s.koniec), sekundy(s.start, s.koniec),
-            o.gracz || '', o.karta || '', (o.impulsy || []).join(' | '), miejsce(s), relacja(s), s.notatka || '', zdjSceny.length]);
+            o.gracz || '', o.karta || '', (o.impulsy || []).join(' | '), miejsce(s), relacja(s), o.rola || '',
+            opisNapiecia(s.setup, s.sklad), s.notatka || '', zdjSceny.length]);
         });
         wpisZajec.sceny.push({
           nr: s.nr, start: s.start, koniec: s.koniec || null, minutnikSekundy: s.minutnik || null, setup: s.setup || null,
@@ -185,21 +194,22 @@
         wierszeZdjec.push([nazwa, z.data, godz(f.czas), z.nazwa, sc ? sc.nr : '',
           sc ? sc.sklad.map(function (o) { return o.karta; }).join(' | ') : '',
           sc ? sc.sklad.map(function (o) { return o.gracz; }).filter(Boolean).join(' | ') : '',
-          sc ? miejsce(sc) : '', sc ? relacja(sc) : '', sc ? (sc.notatka || '') : '', f.szer + 'x' + f.wys, Math.round(f.blob.size / 1024)]);
+          sc ? miejsce(sc) : '', sc ? relacja(sc) : '', sc ? opisNapiecia(sc.setup, sc.sklad) : '', sc ? (sc.notatka || '') : '', f.szer + 'x' + f.wys, Math.round(f.blob.size / 1024)]);
       }
       json.push(wpisZajec);
     }
     pliki.push({ nazwa: 'sceny.csv', dane: enc.encode(csv(
-      ['data', 'zajecia', 'scena', 'start', 'koniec', 'czas_s', 'gracz', 'karta', 'impulsy', 'miejsce', 'relacja', 'notatka', 'liczba_zdjec'], wierszeScen)) });
+      ['data', 'zajecia', 'scena', 'start', 'koniec', 'czas_s', 'gracz', 'karta', 'impulsy', 'miejsce', 'relacja', 'rola', 'napiecie', 'notatka', 'liczba_zdjec'], wierszeScen)) });
     pliki.push({ nazwa: 'zdjecia.csv', dane: enc.encode(csv(
-      ['plik', 'data', 'godzina', 'zajecia', 'scena', 'karty', 'gracze', 'miejsce', 'relacja', 'notatka', 'wymiary', 'kb'], wierszeZdjec)) });
+      ['plik', 'data', 'godzina', 'zajecia', 'scena', 'karty', 'gracze', 'miejsce', 'relacja', 'napiecie', 'notatka', 'wymiary', 'kb'], wierszeZdjec)) });
     pliki.push({ nazwa: 'archiwum.json', dane: enc.encode(JSON.stringify({
       program: 'Karty Improwizatora', wyeksportowano: new Date().toISOString(), zajecia: json }, null, 2)) });
     pliki.push({ nazwa: 'CZYTAJ.txt', dane: enc.encode([
       'Archiwum z aplikacji Karty Improwizatora.',
       '',
       'zdjecia/      zdjęcia; nazwa = data_zajecia_sNumerSceny_numerZdjecia.jpg',
-      'sceny.csv     jedna linia na osobę w scenie: karta, impulsy, czas trwania, notatka',
+      'sceny.csv     jedna linia na osobę w scenie: karta, impulsy, czas trwania, notatka,',
+      '              setup: miejsce, relacja, rola tej osoby, napięcie (sceny od 4 osób)',
       'zdjecia.csv   jedna linia na zdjęcie, z opisem sceny',
       'archiwum.json to samo w formie do dalszej obróbki',
       '',
@@ -227,6 +237,6 @@
   window.Archiwum = {
     zapisz: A.zapisz, pobierz: A.pobierz, wszystkie: A.wszystkie, wg: A.wg, usun: A.usun,
     noweId: noweId, kompresuj: kompresuj, eksport: eksport, usunZajecia: usunZajecia,
-    zabezpieczPamiec: zabezpieczPamiec, _test: { zip: zip, crc32: crc32 }
+    zabezpieczPamiec: zabezpieczPamiec, opisNapiecia: opisNapiecia, _test: { zip: zip, crc32: crc32 }
   };
 })();

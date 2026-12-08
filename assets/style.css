@@ -259,3 +259,8 @@ textarea, .opcje input[type="text"], .opcje select {
   transform: translate(-50%, 20px); opacity: 0; pointer-events: none; transition: .2s;
   background: var(--tekst); color: var(--tlo); padding: 10px 16px; border-radius: 12px; font-weight: 600; max-width: 90vw; text-align: center; }
 .toast.widoczny { opacity: 1; transform: translate(-50%, 0); }
+/* rola z losowania setupu i uwaga o zmianie obsady */
+.scena-karta .rola { font-size: .8rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--kolor-kat); margin: 2px 0 -2px; }
+.setup-uwaga { display: block; font-size: .78rem; font-weight: 600; color: var(--niebezpieczny, #b3261e); margin-top: 2px; }
+.setup-pusty { margin: 0; padding: 10px 12px; font-size: .9rem; color: var(--tekst-2); text-align: center; }
+.setup-info { display: block; font-size: .75rem; font-weight: 600; color: var(--tekst-2); margin-top: 2px; }

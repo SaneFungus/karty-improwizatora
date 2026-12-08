@@ -13,10 +13,13 @@ Statyczna strona: HTML + CSS + zwykły JS, bez budowania i bez bibliotek z inter
 - `assets/archiwum.js` – IndexedDB (zajęcia, sceny, zdjęcia), zmniejszanie zdjęć, eksport ZIP.
 - `assets/ikony.js` – ikony SVG wbudowane w kod.
 - `dane/karty.js` – `window.KARTY`, generowane z `zrodlo/oryginal.html` przez `narzedzia/wyciagnij-karty.js`.
+- `dane/setup.js` – `window.SETUP`: miejsca (z min/max osób) i relacje zależne od liczby
+  osób w scenie (solo, pary, trojki, grupy + napiecia). Prowadzone tylko tutaj, ręcznie
+  (dawniej kopiowane z generatora strony impro – już nie). Pozycje `[nowe]` czekają na redakcję autora.
 - `sw.js`, `manifest.webmanifest` – tryb offline i instalacja na telefonie.
 
 ## Etapy
-1. Lokalnie, bez chmury (zrobione 2026-12-05, druk czeka na test z prawdziwą MX10).
+1. Lokalnie, bez chmury (zrobione 2026-12-05, druk tekstu i zdjęć sprawdzony na MX10).
 2. Chmura: logowanie, wspólny bank kart, archiwum zdjęć (plan: Supabase, region UE).
 3. Płatny dostęp – dopiero po ustaleniu praw do treści kart.
 
