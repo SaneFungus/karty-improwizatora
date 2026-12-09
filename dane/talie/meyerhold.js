@@ -1,11 +1,11 @@
-// Talia złożona z pliku "Fast-food Meyerhold karty archetypów do improwizacji.md" (narzedzia/talia-z-markdown.js). Nie edytuj ręcznie:
+// Talia złożona z pliku "Fast-food Meyerhold - talia do aplikacji.md" (narzedzia/talia-z-markdown.js). Nie edytuj ręcznie:
 // popraw plik .md i uruchom generator jeszcze raz.
 (window.TALIE = window.TALIE || []).push({
   "id": "meyerhold",
   "nazwa": "Fast-food Meyerhold",
   "opis": "Karty archetypów: funkcja postaci z tabeli emploi (1922) w formie list Johnstone'a.",
   "zrodlo": "tabela emploi z 1922 r. (Meyerhold) i forma list Johnstone'a; listy napisane na nowo",
-  "status": "roboczy: listy do sprawdzenia na zajęciach",
+  "status": "roboczy: listy po redakcji, do sprawdzenia na zajęciach",
   "kategorie": {
     "emploi": "Archetypy (emploi)"
   },
@@ -15,954 +15,499 @@
       "tytul": "Bohater / Bohaterka",
       "kategoria": "emploi",
       "zachowania": [
-        "Nazwij sprawę głośno.",
-        "Stań między zagrożeniem a słabszym.",
-        "Zdecyduj szybciej niż inni.",
-        "Weź na siebie cudzy błąd.",
-        "Przypomnij komuś o obietnicy.",
-        "Odmów kompromisu.",
-        "Sprawdź wyjścia.",
-        "Mów krótko i pełnymi zdaniami.",
-        "Pokaż zmęczenie i idź dalej.",
-        "Poproś o pomoc tylko raz.",
-        "Postaw na szali coś swojego: pracę, związek, reputację.",
-        "Zrób coś pierwszy.",
-        "Wybacz przeciwnikowi."
+        "Stój prosto, ciężar ciała nisko",
+        "Chodź po prostej, bez zbędnych kroków",
+        "Patrz na cel, nie na ludzi",
+        "Mów pełnym głosem, bez pośpiechu",
+        "Mów krótko, pełnymi zdaniami",
+        "Odpowiadaj bez wahania",
+        "Weź głęboki, spokojny oddech przed ważnym zdaniem",
+        "Rozglądaj się czujnie, sprawdzaj wejścia i ludzi",
+        "Stawaj między słabszym a zagrożeniem",
+        "Wydawaj krótkie polecenia",
+        "Ruszaj pierwszy/a, gdy inni się wahają",
+        "Traktuj każdy problem śmiertelnie poważnie",
+        "Nie śmiej się z żartów, gdy jest sprawa do załatwienia",
+        "Wracaj uparcie do sprawy, gdy rozmowa zbacza",
+        "Przypominaj innym, o co walczycie",
+        "Dodawaj innym odwagi krótkim słowem",
+        "Bierz na siebie każdą trudność („Ja to zrobię”)",
+        "Nie pokazuj zmęczenia ani bólu",
+        "Zastygaj w bezruchu, gdy podejmujesz decyzję",
+        "Mów do przeciwnika spokojnie, bez złości",
+        "Bądź ciepły/a wobec swoich, chłodny/a wobec przeciwnika",
+        "Rozkazuj także tym, którzy są ważniejsi od ciebie",
+        "Traktuj partnera jak żołnierza, którego wolno poświęcić",
+        "Okazuj pogardę tchórzom, otwarcie i przy wszystkich"
       ],
-      "przed": [
-        {
-          "nazwa": "Funkcja w scenie",
-          "tekst": "pokonuje wielką przeszkodę i traktuje ją śmiertelnie poważnie."
-        },
-        {
-          "nazwa": "Przed wejściem wiem",
-          "tekst": "jaka sprawa jest większa ode mnie · kogo lub co chronię · jaką cenę już zapłaciłem/am · kto stoi mi na drodze."
-        },
-        {
-          "nazwa": "Filtr",
-          "tekst": "partner to sojusznik albo przeszkoda, trzeciej opcji nie ma · przestrzeń to teren misji: wyjścia, zagrożenia, miejsce dowodzenia · świat: stawka jest wysoka i ktoś musi działać."
-        }
-      ],
-      "po": [
-        {
-          "nazwa": "Ciało · głos · twarz",
-          "tekst": "pion, ciężar nisko, ruch po prostej · pełny głos, bez pośpiechu · spokojna twarz, oczy na celu."
-        },
-        {
-          "nazwa": "Status",
-          "tekst": "wysoki wobec przeszkody, równy wobec swoich. Przełamanie: przegraj z samym sobą, nie z wrogiem."
-        },
-        {
-          "nazwa": "Wytrąca mnie",
-          "tekst": "ktoś, kto nie bierze sprawy na serio · śmiech · drobiazg, którego nie da się pokonać (formularz, kolejka)."
-        },
-        {
-          "nazwa": "Unikaj",
-          "tekst": "pompy, pozowania i „bohaterskiej” intonacji bez realnej przeszkody."
-        },
-        {
-          "nazwa": "Na opór",
-          "tekst": "bohater w sprawie śmiesznie małej, np. zwrot towaru bez paragonu. Pełna powaga."
-        }
-      ],
-      "podpis": "Герой / Героиня, 1922"
+      "podpis": "Aby poprowadzić innych przez niebezpieczeństwo"
     },
     {
       "id": "zakochany",
       "tytul": "Zakochany / Zakochana",
       "kategoria": "emploi",
       "zachowania": [
-        "Mów o tej osobie przy każdej okazji.",
-        "Patrz za długo, potem uciekaj wzrokiem.",
-        "Sprawdzaj telefon, czy jest wiadomość.",
-        "Zapamiętaj każdy szczegół, który powie.",
-        "Zrób dla niej coś niepraktycznego.",
-        "Ukryj uczucie przed świadkiem, nieudolnie.",
-        "Wyznaj za wcześnie albo za późno.",
-        "Bądź zazdrosny/a o drobiazg.",
-        "Poproś przyjaciela o radę i jej nie posłuchaj.",
-        "Napisz wiadomość i ją skasuj.",
-        "Broń tej osoby przed krytyką.",
-        "Zmień plany, żeby być bliżej.",
-        "(Wariant II) Mów wprost, co czujesz, i przepraszaj za szczerość."
+        "Szukaj tej osoby wzrokiem przez cały czas",
+        "Patrz na nią za długo, potem uciekaj wzrokiem",
+        "Obracaj się całym ciałem w jej stronę",
+        "Zbliżaj się do niej pod byle pretekstem",
+        "Mów do niej miękko, do innych w roztargnieniu",
+        "Nie słuchaj innych, gdy ona mówi",
+        "Śmiej się z jej żartów, nawet słabych",
+        "Zgadzaj się z nią we wszystkim",
+        "Pytaj ją o zdanie w każdej sprawie",
+        "Powtarzaj jej słowa, jakby były bardzo ważne",
+        "Wspominaj o niej przy każdej okazji",
+        "Gub wątek, gdy na ciebie spojrzy",
+        "Zaczynaj mówić i milknij w połowie zdania",
+        "Miej niespokojne dłonie: poprawiaj włosy, ubranie",
+        "Ożywiaj się, gdy jest blisko, gaśnij, gdy się oddala",
+        "Broń jej przed każdą krytyką",
+        "Bądź zazdrosny/a o każdy drobiazg",
+        "Bądź dla niej nadmiernie uprzejmy/a, dla rywala szorstki/a",
+        "Ukrywaj uczucie przed innymi, nieudolnie",
+        "Mów wprost, co czujesz, i zaraz przepraszaj za szczerość",
+        "Wąchaj powietrze w miejscu, w którym przed chwilą stała",
+        "Mów o niej przy niej w trzeciej osobie, jakby jej nie było",
+        "Bądź zazdrosny/a nawet o krzesło, na którym siedzi"
       ],
-      "przed": [
-        {
-          "nazwa": "Funkcja w scenie",
-          "tekst": "pokonuje przeszkody na drodze do bliskiej osoby. Wariant I działa lirycznie i aktywnie; wariant II (prostaczek) działa sumieniem i szczerością."
-        },
-        {
-          "nazwa": "Przed wejściem wiem",
-          "tekst": "kogo pragnę (osoba w scenie albo poza nią) · co nas dzieli · co jestem gotowy/a dla tej osoby zrobić · czego o niej nie wiem."
-        },
-        {
-          "nazwa": "Filtr",
-          "tekst": "partner to ta osoba albo ktoś, kto mnie do niej przybliża lub oddala · przestrzeń pełna jest jej śladów: rzeczy, miejsc, zapachów · świat: wszystko jest o niej."
-        }
-      ],
-      "po": [
-        {
-          "nazwa": "Ciało · głos · twarz",
-          "tekst": "ciało otwarte w stronę ukochanej osoby, nadmiar energii w dłoniach · głos miękki do niej, rozkojarzony do innych · na twarzy widać wszystko."
-        },
-        {
-          "nazwa": "Status",
-          "tekst": "niski wobec ukochanej osoby, wysoki wobec rywala."
-        },
-        {
-          "nazwa": "Wytrąca mnie",
-          "tekst": "obojętność · ktoś mówi o niej źle · rywal jest miły."
-        },
-        {
-          "nazwa": "Unikaj",
-          "tekst": "wzdychania i ckliwości; zakochanie widać w działaniu, nie w pozie."
-        },
-        {
-          "nazwa": "Na opór",
-          "tekst": "zakochanie w czymś absurdalnym, np. w arkuszu kalkulacyjnym albo w nowym ekspresie do kawy."
-        }
-      ],
-      "podpis": "Влюблённый / Влюблённая, 1922"
+      "podpis": "Aby zbliżyć się do ukochanej osoby"
     },
     {
       "id": "psotnik",
       "tytul": "Psotnik / Psotnica",
       "kategoria": "emploi",
       "zachowania": [
-        "Odpowiedz pytaniem.",
-        "Zamień dwie rzeczy miejscami.",
-        "Udawaj kogoś innego.",
-        "Wymyśl zasadę gry i jej nie zdradzaj.",
-        "Zgodź się na wszystko i zrób po swojemu.",
-        "Podsłuchuj.",
-        "Puść niegroźną plotkę.",
-        "Przesadź z grzecznością.",
-        "Zniknij i pojaw się z drugiej strony.",
-        "Napisz do kogoś w cudzym imieniu.",
-        "Zrzuć winę na nieobecnego.",
-        "Zachichocz w złym momencie.",
-        "Przyznaj się, gdy nikt już nie podejrzewa."
+        "Odpowiadaj pytaniem",
+        "Zadawaj podchwytliwe pytania",
+        "Przesadzaj z grzecznością",
+        "Zgadzaj się na wszystko i rób po swojemu",
+        "Rozumiej wszystko opacznie, celowo",
+        "Przekręcaj imiona i słowa",
+        "Chichocz w złym momencie",
+        "Rób tajemniczą minę, jakbyś coś knuł/a",
+        "Udawaj niewiniątko, gdy ktoś coś podejrzewa",
+        "Chodź lekko, na palcach, często zmieniaj kierunek",
+        "Strzelaj oczami na boki",
+        "Zmieniaj tempo mówienia bez ostrzeżenia",
+        "Przedrzeźniaj partnera, gdy się odwróci",
+        "Podkradaj się do ludzi od tyłu",
+        "Szepcz komuś na ucho i rób niewinną minę",
+        "Udawaj kogoś innego: zmień głos albo chód",
+        "Ogłaszaj nowe zasady i zaraz je łam",
+        "Chwal partnera, a zaraz potem z niego kpij",
+        "Zaczepiaj tych, którzy są najpoważniejsi",
+        "Przerywaj powagę drobnym żartem",
+        "Kłam bez powodu i patrz, co z tego wyniknie",
+        "Psoć najmocniej temu, kto ma najwyższy status",
+        "Parskaj śmiechem, gdy komuś coś nie wychodzi"
       ],
-      "przed": [
-        {
-          "nazwa": "Funkcja w scenie",
-          "tekst": "tworzy przeszkody dla zabawy, nie po to, żeby niszczyć. Wariant II gra przeszkodami, które zastał."
-        },
-        {
-          "nazwa": "Przed wejściem wiem",
-          "tekst": "w co dziś gram · kogo chcę wkręcić · co mnie nudzi · jaki mam rekwizyt do psoty."
-        },
-        {
-          "nazwa": "Filtr",
-          "tekst": "partner to współgracz albo zabawka, a każda reguła to zaproszenie do jej złamania · przestrzeń to plac zabaw z kryjówkami · świat jest za poważny i trzeba go połaskotać."
-        }
-      ],
-      "po": [
-        {
-          "nazwa": "Ciało · głos · twarz",
-          "tekst": "lekkość, praca na palcach, szybkie zmiany kierunku · zmienne tempo, dużo pytań · ruchliwe oczy."
-        },
-        {
-          "nazwa": "Status",
-          "tekst": "przerzucany jak piłka: podnosi i zbija na przemian."
-        },
-        {
-          "nazwa": "Wytrąca mnie",
-          "tekst": "ktoś, kto nie daje się wkręcić · ktoś przejmuje grę · psota wyrządziła prawdziwą krzywdę."
-        },
-        {
-          "nazwa": "Unikaj",
-          "tekst": "wygłupu bez celu i bez partnera."
-        },
-        {
-          "nazwa": "Na opór",
-          "tekst": "psotnik na stypie albo na rozmowie o pracę; psoci tylko oczami i drobiazgami."
-        }
-      ],
-      "podpis": "Проказник / Проказница, 1922"
+      "podpis": "Aby wkręcać innych dla zabawy"
     },
     {
       "id": "pozer",
       "tytul": "Pozer / Pozerka",
       "kategoria": "emploi",
       "zachowania": [
-        "Ustaw się w najlepszym świetle.",
-        "Opowiedz o sobie zamiast odpowiedzieć.",
-        "Sprawdź odbicie w szybie albo w telefonie.",
-        "Wspomnij znajomego, którego wszyscy znają.",
-        "Komplementuj, żeby dostać komplement.",
-        "Popraw komuś ubranie.",
-        "Zrób zdjęcie, zanim cokolwiek zrobisz.",
-        "Udawaj, że coś cię nudzi.",
-        "Opowiedz anegdotę, w której wypadasz świetnie.",
-        "Czaruj wszystkich naraz, nikogo naprawdę.",
-        "Obraź się, gdy ktoś cię nie zauważy.",
-        "Zmień pozę co kilka zdań."
+        "Stawaj tam, gdzie wszyscy cię widzą",
+        "Ustawiaj się zawsze w najlepszym świetle",
+        "Pozuj, jakby ktoś robił ci zdjęcie",
+        "Zmieniaj pozę co kilka zdań",
+        "Poruszaj się wolno, na pokaz",
+        "Mów melodyjnie, odrobinę za wysoko",
+        "Dziw się wysokim, piskliwym głosem",
+        "Trzymaj uśmiech jak do zdjęcia",
+        "Zerkaj na swoje odbicie w szybach i lustrach",
+        "Poprawiaj włosy i ubranie",
+        "Sprawdzaj, czy ktoś patrzy, zanim coś zrobisz",
+        "Opowiadaj o sobie zamiast odpowiadać",
+        "Sprowadzaj każdą rozmowę do siebie",
+        "Wspominaj znanych ludzi, z którymi się znasz",
+        "Opowiadaj anegdoty, w których wypadasz świetnie",
+        "Komplementuj, żeby dostać komplement",
+        "Czaruj wszystkich naraz, nikogo naprawdę",
+        "Udawaj, że wszystko cię trochę nudzi",
+        "Doradzaj innym, jak powinni wyglądać",
+        "Obrażaj się, gdy ktoś cię nie zauważa",
+        "Pozuj nawet wtedy, gdy komuś dzieje się krzywda",
+        "Mów o sobie w trzeciej osobie",
+        "Wytykaj innym, że źle wyglądają"
       ],
-      "przed": [
-        {
-          "nazwa": "Funkcja w scenie",
-          "tekst": "niechcący zatrzymuje akcję, bo sprowadza wszystko do siebie."
-        },
-        {
-          "nazwa": "Przed wejściem wiem",
-          "tekst": "jak chcę dziś wyglądać w cudzych oczach · kto jest moją publicznością · jaki jest mój „najlepszy profil” · czego nie mogę pokazać."
-        },
-        {
-          "nazwa": "Filtr",
-          "tekst": "partner to lustro albo widz · przestrzeń to światło, tło do zdjęcia, scena · świat to ranking."
-        }
-      ],
-      "po": [
-        {
-          "nazwa": "Ciało · głos · twarz",
-          "tekst": "ciało na pokaz, ruch spowolniony · głos wyższy, melodyjny, falset przy zdziwieniu · twarz kontrolowana jak do zdjęcia."
-        },
-        {
-          "nazwa": "Status",
-          "tekst": "wysoki na pokaz, kruchy pod spodem."
-        },
-        {
-          "nazwa": "Wytrąca mnie",
-          "tekst": "ktoś patrzy obok mnie · plama na ubraniu · nikt nie bije brawa."
-        },
-        {
-          "nazwa": "Unikaj",
-          "tekst": "karykatury zniewieściałości i stereotypu „kokietki”. Pozer to stosunek do uwagi innych, a nie płeć ani orientacja."
-        },
-        {
-          "nazwa": "Na opór",
-          "tekst": "pozer w sytuacji, w której nikt na niego nie patrzy."
-        }
-      ],
-      "podpis": "Фат / Куртизанка, 1922"
+      "podpis": "Aby wszyscy cię podziwiali"
     },
     {
       "id": "moralista",
       "tytul": "Moralista / Moralistka",
       "kategoria": "emploi",
       "zachowania": [
-        "Nazwij, co jest słuszne.",
-        "Przytocz przykład z dawnych czasów.",
-        "Zadaj pytanie retoryczne.",
-        "Zawstydź łagodnie.",
-        "Postaw za wzór kogoś trzeciego.",
-        "Daj drugą szansę, ale z warunkiem.",
-        "Wygłoś krótką mowę.",
-        "Zacytuj kogoś mądrego.",
-        "Zażądaj przeprosin.",
-        "Wskaż konsekwencje.",
-        "Pomóż tak, żeby wszyscy wiedzieli, kto pomaga.",
-        "Powiedz: „Nie oceniam, ale…”."
+        "Mów nisko i wolno, z namaszczeniem",
+        "Trzymaj dłonie splecione albo na sercu",
+        "Patrz na innych z troską",
+        "Kręć głową z dezaprobatą",
+        "Wzdychaj nad tym, co robią inni",
+        "Nazywaj, co jest słuszne, a co nie",
+        "Zadawaj pytania retoryczne",
+        "Zawstydzaj łagodnie",
+        "Stawiaj innym za wzór kogoś trzeciego",
+        "Przytaczaj przykłady z dawnych czasów",
+        "Cytuj kogoś mądrego",
+        "Wskazuj konsekwencje każdego czynu",
+        "Zamieniaj każdą odpowiedź w krótką mowę",
+        "Mów „my” zamiast „ty”: „Czy tak się zachowujemy?”",
+        "Mów: „Nie oceniam, ale…”",
+        "Domagaj się przeprosin za drobiazgi",
+        "Wybaczaj, ale zawsze z warunkiem",
+        "Pomagaj tak, żeby wszyscy to widzieli",
+        "Bądź ciepły/a w tonie, nieugięty/a w treści",
+        "Módl się na głos za grzesznika, który stoi obok",
+        "Grzesz po kryjomu, gdy nikt nie patrzy",
+        "Opowiadaj ze szczegółami o cudzych grzechach, żeby wszyscy się zgorszyli"
       ],
-      "przed": [
-        {
-          "nazwa": "Funkcja w scenie",
-          "tekst": "świadomie przyspiesza akcję, bo wnosi w nią normy moralne."
-        },
-        {
-          "nazwa": "Przed wejściem wiem",
-          "tekst": "jaka zasada jest dla mnie święta · kto ją dziś łamie · co sam/a kiedyś złamałem/am · kogo uważam za wzór."
-        },
-        {
-          "nazwa": "Filtr",
-          "tekst": "partner to dusza do naprawy · przestrzeń powinna być porządna, a nie jest · świat upada, ale da się go uratować."
-        }
-      ],
-      "po": [
-        {
-          "nazwa": "Ciało · głos · twarz",
-          "tekst": "ciało osadzone, dłonie splecione albo na sercu · głos niski, wolny, z kadencją · twarz zatroskana."
-        },
-        {
-          "nazwa": "Status",
-          "tekst": "wysoki moralnie, ciepły w tonie."
-        },
-        {
-          "nazwa": "Wytrąca mnie",
-          "tekst": "ktoś zgadza się za szybko · wychodzi na jaw mój własny grzech · cynizm."
-        },
-        {
-          "nazwa": "Unikaj",
-          "tekst": "kazania bez adresata i karykatury duchownego."
-        },
-        {
-          "nazwa": "Na opór",
-          "tekst": "moralista, który namawia do złego „dla wyższego dobra”."
-        }
-      ],
-      "podpis": "Моралист / Матрона, 1922"
+      "podpis": "Aby naprawiać innych"
     },
     {
       "id": "opiekun",
       "tytul": "Opiekun / Opiekunka",
       "kategoria": "emploi",
       "zachowania": [
-        "Zapytaj, ile to kosztuje.",
-        "Zamknij coś na klucz.",
-        "Policz.",
-        "Odmów, zanim usłyszysz prośbę.",
-        "Daj radę, której nikt nie chce.",
-        "Zdecyduj za kogoś „dla jego dobra”.",
-        "Sprawdź czyjś telefon albo pokój.",
-        "Przypomnij, ile dla kogo zrobiłeś/aś.",
-        "Negocjuj o grosze.",
-        "Zaufaj niewłaściwej osobie.",
-        "Schowaj coś cennego i zapomnij gdzie.",
-        "Wpadnij w panikę na myśl o stracie."
+        "Trzymaj ręce przy kieszeniach",
+        "Zamykaj się ciałem wokół tego, co twoje",
+        "Patrz podejrzliwie na każdego, kto się zbliża",
+        "Odsuwaj innych od swoich rzeczy",
+        "Sprawdzaj, czy wszystko jest na miejscu",
+        "Licz na głos: pieniądze, ludzi, minuty",
+        "Pytaj, ile co kosztuje",
+        "Narzekaj na koszty",
+        "Negocjuj o grosze",
+        "Odmawiaj, zanim usłyszysz prośbę",
+        "Dawaj rady, których nikt nie chce",
+        "Decyduj za innych „dla ich dobra”",
+        "Przypominaj, ile dla kogo zrobiłeś/aś",
+        "Wypytuj, gdzie kto był i z kim",
+        "Pilnuj wejścia na swój teren",
+        "Rządź u siebie, kłaniaj się nisko bogatszym i silniejszym",
+        "Ufaj tylko temu, kto ci schlebia",
+        "Wpadaj w panikę na myśl o stracie",
+        "Pytaj ludzi wprost, ile zarabiają",
+        "Przeszukuj wzrokiem cudze kieszenie i torby",
+        "Kochaj swoje rzeczy bardziej niż ludzi i mów to głośno"
       ],
-      "przed": [
-        {
-          "nazwa": "Funkcja w scenie",
-          "tekst": "czynnie narzuca własne normy i pilnuje swojego: pieniędzy, dziecka, firmy. Blokuje innych."
-        },
-        {
-          "nazwa": "Przed wejściem wiem",
-          "tekst": "co jest moje i komu tego nie oddam · kto próbuje mi to zabrać · ile to kosztowało · czego się boję w przyszłości."
-        },
-        {
-          "nazwa": "Filtr",
-          "tekst": "partner to zagrożenie dla mojego albo inwestycja · przestrzeń to mój teren, wszystko policzone · świat: wszyscy czegoś ode mnie chcą."
-        }
-      ],
-      "po": [
-        {
-          "nazwa": "Ciało · głos · twarz",
-          "tekst": "ciało zamknięte wokół przedmiotu, ręce przy kieszeniach · głos dowolny, dużo skarg i rachunków · twarz podejrzliwa."
-        },
-        {
-          "nazwa": "Status",
-          "tekst": "wysoki u siebie, niski wobec pieniędzy i władzy wyżej."
-        },
-        {
-          "nazwa": "Wytrąca mnie",
-          "tekst": "cudza hojność · ktoś, kto nic nie chce · strata."
-        },
-        {
-          "nazwa": "Unikaj",
-          "tekst": "grania wieku. Opiekun to stosunek do posiadania, nie siwe włosy."
-        },
-        {
-          "nazwa": "Na opór",
-          "tekst": "opiekun, który rozdaje wszystko i panikuje po każdym prezencie."
-        }
-      ],
-      "podpis": "Опекун (Pantalone) / Опекунша, 1922"
+      "podpis": "Aby niczego nie stracić"
     },
     {
       "id": "stroz-porzadku",
       "tytul": "Stróż porządku",
       "kategoria": "emploi",
       "zachowania": [
-        "Zapytaj o dokument.",
-        "Wskaż, gdzie należy stać.",
-        "Zacytuj przepis z numerem.",
-        "Każ czekać.",
-        "Zrób notatkę.",
-        "Powtórz to samo zdanie słowo w słowo.",
-        "Zablokuj przejście ciałem.",
-        "Zrób wyjątek i od razu go pożałuj.",
-        "Zadzwoń do przełożonego.",
-        "Wypełnij formularz za kogoś.",
-        "Pouczaj o bezpieczeństwie.",
-        "Mów bezosobowo: „Tu się nie siada”."
+        "Stój prosto, łokcie przy ciele",
+        "Zajmuj miejsce przy progu, przy wejściu",
+        "Ruszaj się oszczędnie",
+        "Unoś brwi przy każdym naruszeniu",
+        "Mów formułkami zamiast zwykłych zdań",
+        "Mów bezosobowo: „Tu się nie siada”",
+        "Powtarzaj to samo zdanie słowo w słowo",
+        "Pytaj o dokument, pozwolenie, podstawę",
+        "Cytuj przepis z numerem",
+        "Wskazuj, gdzie kto ma stać",
+        "Dziel ludzi na kolejki i grupy",
+        "Każ czekać",
+        "Blokuj przejście ciałem",
+        "Notuj coś w niewidzialnym notesie",
+        "Pouczaj o bezpieczeństwie",
+        "Powołuj się na przełożonego",
+        "Traktuj każdą osobę jak sprawę do załatwienia",
+        "Rób wyjątek i od razu go żałuj",
+        "Trać pewność siebie, gdy nie ma przepisu",
+        "Wymierzaj kary za przewinienia, których nie było",
+        "Przyjmuj drobne łapówki z kamienną twarzą"
       ],
-      "przed": [
-        {
-          "nazwa": "Funkcja w scenie",
-          "tekst": "wnosi normy „policyjne” w sytuację, która się im nie poddaje."
-        },
-        {
-          "nazwa": "Przed wejściem wiem",
-          "tekst": "jakiej procedury pilnuję · kto skontroluje mnie · jaki punkt regulaminu jest najważniejszy (wymyśl numer) · czego nie wolno mi zobaczyć."
-        },
-        {
-          "nazwa": "Filtr",
-          "tekst": "partner to przypadek do obsłużenia · przestrzeń to strefy, linie, kolejki, wejścia i wyjścia · świat to chaos, który opanowuje procedura."
-        }
-      ],
-      "po": [
-        {
-          "nazwa": "Ciało · głos · twarz",
-          "tekst": "pion, łokcie przy ciele, oszczędny ruch, miejsce przy progu · formułki zamiast zdań · twarz „służbowa”, brwi w górze przy każdym naruszeniu."
-        },
-        {
-          "nazwa": "Status",
-          "tekst": "wysoki z mocy przepisu, niski bez niego."
-        },
-        {
-          "nazwa": "Wytrąca mnie",
-          "tekst": "sytuacja, której żaden przepis nie przewiduje · dwa sprzeczne przepisy · ktoś prosi o pomoc po ludzku."
-        },
-        {
-          "nazwa": "Unikaj",
-          "tekst": "karykatury policjanta i krzyku. Norma ma być dla niego naprawdę ważna."
-        },
-        {
-          "nazwa": "Na opór",
-          "tekst": "stróż, który boi się własnych przepisów."
-        }
-      ],
-      "podpis": "Блюститель порядка (Скарамуш), 1922"
+      "podpis": "Aby wszystko odbywało się według przepisów"
     },
     {
       "id": "ekspert",
       "tytul": "Ekspert / Ekspertka",
       "kategoria": "emploi",
       "zachowania": [
-        "Zdefiniuj termin, zanim odpowiesz.",
-        "Popraw kogoś.",
-        "Podaj wynik badania (wymyśl liczbę).",
-        "Narysuj schemat w powietrzu.",
-        "Rozłóż cudze uczucie na czynniki.",
-        "Użyj słowa, którego nikt nie zna.",
-        "Zanotuj coś.",
-        "Odpowiedz na inne pytanie niż zadane.",
-        "Wspomnij konferencję albo podcast.",
-        "Powiedz, że „to jest bardziej złożone”.",
-        "Zastosuj teorię do kanapki.",
-        "Nie słuchaj do końca."
+        "Wysuwaj głowę do przodu, gdy słuchasz",
+        "Rysuj dłońmi schematy w powietrzu",
+        "Marszcz czoło",
+        "Mów tonem wykładu",
+        "Wybuchaj entuzjazmem przy swoim temacie",
+        "Przyglądaj się ludziom jak okazom",
+        "Zaczynaj od „Właściwie…”",
+        "Definiuj termin, zanim odpowiesz",
+        "Poprawiaj innych",
+        "Podawaj wyniki badań (wymyślaj liczby)",
+        "Używaj słów, których nikt nie zna",
+        "Mów, że „to jest bardziej złożone”",
+        "Rozkładaj cudze uczucia na czynniki",
+        "Stosuj swoją teorię do wszystkiego, nawet do kanapki",
+        "Wspominaj konferencje i publikacje",
+        "Odpowiadaj na inne pytanie niż zadane",
+        "Nie słuchaj do końca",
+        "Gub się w zwykłej rozmowie towarzyskiej",
+        "Diagnozuj partnera na głos, przy wszystkich",
+        "Poprawiaj błędy językowe nawet u kogoś, kto płacze"
       ],
-      "przed": [
-        {
-          "nazwa": "Funkcja w scenie",
-          "tekst": "wypełnia akcję interpretacją, która do niej nie pasuje."
-        },
-        {
-          "nazwa": "Przed wejściem wiem",
-          "tekst": "w czym jestem ekspertem (wąsko i konkretnie) · jaka jest moja teoria wszystkiego · kogo cytuję · czego naprawdę nie wiem."
-        },
-        {
-          "nazwa": "Filtr",
-          "tekst": "partner to przypadek do opisania · przestrzeń to materiał badawczy · świat da się wyjaśnić moją teorią."
-        }
-      ],
-      "po": [
-        {
-          "nazwa": "Ciało · głos · twarz",
-          "tekst": "głowa wysunięta, dłonie rysują schematy · ton wykładu albo wybuchy entuzjazmu · zmarszczone czoło."
-        },
-        {
-          "nazwa": "Status",
-          "tekst": "wysoki wiedzą, niski towarzysko."
-        },
-        {
-          "nazwa": "Wytrąca mnie",
-          "tekst": "praktyka · ktoś bez wykształcenia ma lepsze rozwiązanie · pytanie „po co?”."
-        },
-        {
-          "nazwa": "Unikaj",
-          "tekst": "kostiumu „okularnika” i nosowego głosu."
-        },
-        {
-          "nazwa": "Na opór",
-          "tekst": "ekspert, który w trakcie sceny przestaje wierzyć w swoją teorię."
-        }
-      ],
-      "podpis": "Учёный (Доктор, Маг) / Учёная, 1922"
+      "podpis": "Aby wszyscy uznali twoją wiedzę"
     },
     {
       "id": "intrygant",
       "tytul": "Intrygant / Intrygantka",
       "kategoria": "emploi",
       "zachowania": [
-        "Bądź najmilszą osobą w pokoju.",
-        "Zadaj pytanie, na które znasz odpowiedź.",
-        "Powtórz komuś czyjeś słowa, lekko zmienione.",
-        "Daj prezent z haczykiem.",
-        "Zostań sam/a z ofiarą.",
-        "Zasiej wątpliwość, nie oskarżaj.",
-        "Pozwól komuś myśleć, że to jego pomysł.",
-        "Pocieszaj kogoś, komu sam/a zadałeś/aś cios.",
-        "Zmień twarz, gdy nikt nie patrzy.",
-        "Wyprzedzaj fakty.",
-        "Poświęć sojusznika.",
-        "Czekaj cierpliwie."
+        "Bądź najmilszą osobą w pokoju",
+        "Mów ciszej niż inni",
+        "Zwracaj się do partnera, ale patrz na trzecią osobę",
+        "Zmieniaj twarz, gdy nikt nie patrzy",
+        "Bądź pokorny/a na pokaz",
+        "Sprawdzaj, kto słucha, zanim coś powiesz",
+        "Szukaj okazji, żeby zostać z kimś sam na sam",
+        "Zadawaj pytania, na które znasz odpowiedź",
+        "Powtarzaj komuś czyjeś słowa, lekko zmienione",
+        "Siej wątpliwości, nie oskarżaj",
+        "Rób pauzy, żeby inni sami dopowiedzieli resztę",
+        "Pozwalaj innym myśleć, że to ich pomysł",
+        "Chwal kogoś przy jego rywalu",
+        "Zgadzaj się ze wszystkimi po kolei",
+        "Ustępuj w drobiazgach",
+        "Pocieszaj tych, których sam/a zraniłeś/aś",
+        "Uśmiechaj się, gdy inni się kłócą",
+        "Obserwuj cierpliwie i czekaj",
+        "Wbijaj szpilę i natychmiast przepraszaj",
+        "Zdradzaj sojusznika, gdy tylko się odwróci",
+        "Ciesz się otwarcie, gdy czyjś plan się sypie"
       ],
-      "przed": [
-        {
-          "nazwa": "Funkcja w scenie",
-          "tekst": "gra niszczącymi przeszkodami, które sam tworzy. Wariant II wykorzystuje przeszkody, których nie stworzył."
-        },
-        {
-          "nazwa": "Przed wejściem wiem",
-          "tekst": "czego chcę i czemu nie zdobędę tego uczciwie · kogo potrzebuję jako narzędzia · co wiem, czego inni nie wiedzą · dlaczego w moich oczach mam rację."
-        },
-        {
-          "nazwa": "Filtr",
-          "tekst": "partner to słaby punkt, którego można użyć · przestrzeń: kto słyszy, kto widzi, gdzie można zostać sam na sam · świat to gra, w której ktoś musi przegrać."
-        }
-      ],
-      "po": [
-        {
-          "nazwa": "Ciało · głos · twarz",
-          "tekst": "ciało zwrócone do partnera, oczy na trzecią osobę · mów ciszej niż inni · dwie twarze: publiczna i prywatna."
-        },
-        {
-          "nazwa": "Status",
-          "tekst": "niski na pokaz, wysoki naprawdę."
-        },
-        {
-          "nazwa": "Wytrąca mnie",
-          "tekst": "szczerość · ktoś, kto niczego nie chce · zostanie przejrzanym."
-        },
-        {
-          "nazwa": "Unikaj",
-          "tekst": "„złego wyglądu”, blizn, syczenia, zacierania rąk. Zło nie jest wypisane na twarzy."
-        },
-        {
-          "nazwa": "Na opór",
-          "tekst": "intrygant, który knuje, żeby komuś pomóc."
-        }
-      ],
-      "podpis": "Злодей / Злодейка, 1922"
+      "podpis": "Aby kierować innymi tak, żeby nikt tego nie zauważył"
     },
     {
       "id": "powiernik",
       "tytul": "Powiernik / Powierniczka",
       "kategoria": "emploi",
       "zachowania": [
-        "Zadaj pytanie, które pozwoli jej powiedzieć prawdę.",
-        "Podaj rzecz, zanim poprosi.",
-        "Przypomnij, co sobie obiecała.",
-        "Skłam dla niej.",
-        "Zastąp ją w niewygodnej rozmowie.",
-        "Wytłumacz ją innym.",
-        "Powiedz trudną prawdę, ale tylko raz.",
-        "Rozśmiesz ją w złym momencie.",
-        "Pilnuj czasu.",
-        "Ukryj własny problem.",
-        "Stań krok za nią.",
-        "Zbuntuj się jeden raz."
+        "Stój krok obok albo krok za nią",
+        "Zwracaj się ciałem do niej, nie do innych",
+        "Odbijaj na twarzy jej uczucia",
+        "Mów ciszej i krócej niż ona",
+        "Kiwaj głową, gdy ona mówi",
+        "Zadawaj pytania, które pozwalają jej mówić",
+        "Odgaduj jej potrzeby, zanim o nie poprosi",
+        "Przypominaj jej, co sobie obiecała",
+        "Tłumacz ją innym",
+        "Odpowiadaj za nią, gdy się zatnie",
+        "Ustępuj jej miejsca i głosu",
+        "Osłaniaj ją przed natrętami",
+        "Bądź uprzejmy/a wobec niej, chłodny/a wobec obcych",
+        "Ściszaj głos, gdy ktoś podsłuchuje",
+        "Pilnuj czasu i przypominaj o nim",
+        "Rozśmieszaj ją w złym momencie",
+        "Mów jej trudną prawdę, ale łagodnie",
+        "Miej własne zdanie, ale go nie narzucaj",
+        "Ukrywaj własne kłopoty",
+        "Kłam dla niej bez mrugnięcia okiem",
+        "Bądź po cichu zazdrosny/a o jej szczęście"
       ],
-      "przed": [
-        {
-          "nazwa": "Funkcja w scenie",
-          "tekst": "wspiera i pobudza osobę, z którą jest związany, i pozwala jej mówić."
-        },
-        {
-          "nazwa": "Przed wejściem wiem",
-          "tekst": "komu jestem wierny/a · co wiem o tej osobie, czego nie wie nikt · czego chcę dla siebie i odkładam na później · gdzie kończy się moja lojalność."
-        },
-        {
-          "nazwa": "Filtr",
-          "tekst": "partner główny to osoba, którą chronię; inni to zagrożenie albo publiczność dla niej · przestrzeń: co jej się przyda · świat: ona jest w centrum, ja obok."
-        }
-      ],
-      "po": [
-        {
-          "nazwa": "Ciało · głos · twarz",
-          "tekst": "krok obok albo za, ciało zwrócone do przyjaciela · cichszy głos, krótkie repliki · twarz jak lustro przyjaciela."
-        },
-        {
-          "nazwa": "Status",
-          "tekst": "stopień niżej niż przyjaciel, wyżej wobec obcych."
-        },
-        {
-          "nazwa": "Wytrąca mnie",
-          "tekst": "przyjaciel mnie nie zauważa · ktoś namawia mnie do zdrady."
-        },
-        {
-          "nazwa": "Unikaj",
-          "tekst": "biernego potakiwania. Powiernik ma własne zdanie, tylko go nie narzuca."
-        },
-        {
-          "nazwa": "Na opór",
-          "tekst": "powiernik, który w tej scenie ma wreszcie własny cel."
-        }
-      ],
-      "podpis": "Друг (Наперсник) / Подруга (Наперсница), 1922"
+      "podpis": "Aby przeprowadzić bliską osobę przez kłopoty"
     },
     {
       "id": "poslaniec",
       "tytul": "Posłaniec / Posłanniczka",
       "kategoria": "emploi",
       "zachowania": [
-        "Wejdź w biegu albo w szoku.",
-        "Zacznij od złej części.",
-        "Opisz jeden szczegół zmysłowy.",
-        "Sprawdź, czy wolno mówić przy świadkach.",
-        "Pokaż dowód: telefon, przedmiot, ślad.",
-        "Przekręć jedno słowo.",
-        "Powtórz wiadomość innym tonem.",
-        "Zatrzymaj się tuż przed najważniejszym.",
-        "Odmów oceny.",
-        "Odpowiedz na pytanie, którego nikt nie zadał.",
-        "Wyjdź, zanim adresat zareaguje, albo nie możesz wyjść."
+        "Oddychaj ciężko, jakbyś biegł/a",
+        "Bądź myślami jeszcze tam, skąd przychodzisz",
+        "Pokazuj na twarzy to, co widziałeś/aś",
+        "Patrz w stronę, z której przyszedłeś/aś",
+        "Spoglądaj w stronę wyjścia",
+        "Mów precyzyjnie, ale urywanymi zdaniami",
+        "Zaczynaj od złej części",
+        "Opisuj jeden szczegół: dźwięk, zapach, kolor",
+        "Pokazuj rękami, jak to wyglądało",
+        "Zatrzymuj się tuż przed najważniejszym",
+        "Powtarzaj wiadomość innym tonem",
+        "Przekręcaj jedno słowo",
+        "Sprawdzaj, czy wolno mówić przy świadkach",
+        "Obserwuj, czy adresat to wytrzyma",
+        "Odmawiaj oceny: „Ja tylko przekazuję”",
+        "Ponaglaj: „Nie ma czasu”",
+        "Odpowiadaj na pytania, których nikt nie zadał",
+        "Bądź pokorny/a wobec adresata, ale pewny/a tego, co wiesz",
+        "Ciesz się po cichu ze złej wiadomości, którą przynosisz",
+        "Każ sobie zapłacić, zanim powiesz resztę",
+        "Dodawaj szczegóły, których nie było"
       ],
-      "przed": [
-        {
-          "nazwa": "Funkcja w scenie",
-          "tekst": "przynosi zdarzenia, które rozegrały się poza sceną."
-        },
-        {
-          "nazwa": "Przed wejściem wiem",
-          "tekst": "co widziałem/am (trzy konkretne szczegóły) · komu muszę to przekazać · jak ta wiadomość dotyczy mnie · co przemilczę."
-        },
-        {
-          "nazwa": "Filtr",
-          "tekst": "partner to adresat: czy wytrzyma? · przestrzeń: którędy przyszedłem/am i gdzie jest wyjście · świat: poza sceną dzieje się coś większego."
-        }
-      ],
-      "po": [
-        {
-          "nazwa": "Ciało · głos · twarz",
-          "tekst": "oddech po wysiłku, ciało jeszcze „tam” · głos precyzyjny, rwany · na twarzy obraz tego, co widział."
-        },
-        {
-          "nazwa": "Status",
-          "tekst": "niski wobec adresata, wysoki dzięki wiedzy."
-        },
-        {
-          "nazwa": "Wytrąca mnie",
-          "tekst": "nikt nie chce słuchać · wiadomość dotyczy mnie samego."
-        },
-        {
-          "nazwa": "Unikaj",
-          "tekst": "recytowania i tonu „obwieszczam”."
-        },
-        {
-          "nazwa": "Na opór",
-          "tekst": "posłaniec z wiadomością, którą wszyscy już znają."
-        }
-      ],
-      "podpis": "Вестник / Вестница, 1922"
+      "podpis": "Aby przekazać wiadomość, która wszystko zmienia"
     },
     {
       "id": "klaun",
       "tytul": "Klaun / Klaunka",
       "kategoria": "emploi",
       "zachowania": [
-        "Bierz wszystko dosłownie.",
-        "Po porażce spróbuj jeszcze raz, większym gestem.",
-        "Spójrz na widownię.",
-        "Pomyl przedmioty.",
-        "Zakochaj się w rekwizycie.",
-        "Przesadź z jedną czynnością.",
-        "Naśladuj partnera.",
-        "Zrób coś za szybko albo za wolno.",
-        "Zapomnij w połowie, co robisz.",
-        "Powiedz na głos to, co wszyscy myślą.",
-        "Pociesz kogoś, kto tego nie potrzebuje.",
-        "Zatrzymaj scenę na chwilę zachwytu."
+        "Chodź w dziwny, ale stały sposób",
+        "Używaj całej skali głosu",
+        "Pokazuj na twarzy każde uczucie",
+        "Zerkaj na widownię",
+        "Bierz wszystko dosłownie",
+        "Pytaj o oczywiste rzeczy",
+        "Myl przedmioty i ich przeznaczenie",
+        "Zakochuj się w przedmiotach",
+        "Przesadzaj z jedną czynnością",
+        "Rób wszystko za szybko albo za wolno",
+        "Zapominaj w połowie, co robisz",
+        "Po porażce próbuj jeszcze raz, większym gestem",
+        "Ciesz się z każdej porażki",
+        "Próbuj pomóc i wszystko psuj",
+        "Naśladuj partnera",
+        "Mów na głos to, co wszyscy myślą",
+        "Pocieszaj tych, którzy tego nie potrzebują",
+        "Zatrzymuj się w zachwycie nad drobiazgiem",
+        "Bądź najniżej ze wszystkich i bądź szczęśliwy/a",
+        "Wchodź z zachwytem w czyjąś intymną chwilę",
+        "Rób sobie krzywdę na niby i ciesz się z tego",
+        "Bierz od ludzi to, co ci się spodoba, jakby było niczyje"
       ],
-      "przed": [
-        {
-          "nazwa": "Funkcja w scenie",
-          "tekst": "świadomie zatrzymuje akcję, bo rozbija formę sceny."
-        },
-        {
-          "nazwa": "Przed wejściem wiem",
-          "tekst": "jakiej jednej rzeczy nie umiem · co kocham bez umiaru · jakiej reguły tej sceny nie rozumiem · czy widzę publiczność."
-        },
-        {
-          "nazwa": "Filtr",
-          "tekst": "partner zna zasady, których ja nie znam · w przestrzeni przedmioty żyją i mają charakter · świat jest dziwny i zachwycający."
-        }
-      ],
-      "po": [
-        {
-          "nazwa": "Ciało · głos · twarz",
-          "tekst": "dziwna, ale konsekwentna fizyczność, akrobatyka w miarę możliwości · cała skala głosu · otwarta twarz."
-        },
-        {
-          "nazwa": "Status",
-          "tekst": "najniższy i szczęśliwy."
-        },
-        {
-          "nazwa": "Wytrąca mnie",
-          "tekst": "ktoś bierze mnie na serio · sukces."
-        },
-        {
-          "nazwa": "Unikaj",
-          "tekst": "„śmiesznych min” robionych dla publiczności."
-        },
-        {
-          "nazwa": "Na opór",
-          "tekst": "klaun w scenie tragicznej, grany bez puenty."
-        }
-      ],
-      "podpis": "Клоун, шут, дурак, эксцентрик / Клоунесса, 1922"
+      "podpis": "Aby rozbawić wszystkich swoją nieporadnością"
     },
     {
       "id": "nieznajomy",
       "tytul": "Nieznajomy / Nieznajoma",
       "kategoria": "emploi",
       "zachowania": [
-        "Pojaw się bez dźwięku.",
-        "Mów mniej, niż wiesz.",
-        "Zwróć się po imieniu do kogoś, kto się nie przedstawił.",
-        "Zostaw jakiś przedmiot.",
-        "Odpowiadaj z opóźnieniem.",
-        "Zadaj jedno precyzyjne pytanie.",
-        "Zaproponuj układ.",
-        "Odmów jedzenia i picia, gdy częstują.",
-        "Odejdź w połowie zdania.",
-        "Wspomnij datę albo miejsce sprzed lat.",
-        "Uśmiechnij się w złym momencie.",
-        "Zniknij, kiedy wszyscy cię szukają."
+        "Ruszaj się mało",
+        "Zastygaj przed ważnym zdaniem",
+        "Rób długie pauzy",
+        "Patrz na ludzi o sekundę za długo",
+        "Zachowuj spokój, gdy inni się denerwują",
+        "Stój blisko wyjścia",
+        "Pojawiaj się i odchodź bezszelestnie",
+        "Odpowiadaj z opóźnieniem",
+        "Mów mniej, niż wiesz",
+        "Zbywaj pytania o siebie",
+        "Zadawaj jedno precyzyjne pytanie zamiast wielu",
+        "Zwracaj się do ludzi po imieniu, choć się nie przedstawili",
+        "Wspominaj daty i miejsca sprzed lat",
+        "Mów tak, jakbyś wiedział/a, co się zaraz stanie",
+        "Proponuj układy",
+        "Odmawiaj, gdy częstują",
+        "Uśmiechaj się w złym momencie",
+        "Urywaj w pół zdania",
+        "Zdradzaj ludziom ich sekrety, których nie możesz znać",
+        "Wąchaj ludzi z bliska, bez słowa"
       ],
-      "przed": [
-        {
-          "nazwa": "Funkcja w scenie",
-          "tekst": "skupia intrygę na sobie i przenosi ją w inny wymiar osobisty, jakby z innego świata."
-        },
-        {
-          "nazwa": "Przed wejściem wiem",
-          "tekst": "skąd przychodzę (i tego nie zdradzę) · co wiem o tych ludziach · po co i dla kogo tu jestem · kiedy odejdę."
-        },
-        {
-          "nazwa": "Filtr",
-          "tekst": "partner to ktoś, kogo znam, choć on nie zna mnie · przestrzeń jest tylko przystankiem · świat ma drugie dno."
-        }
-      ],
-      "po": [
-        {
-          "nazwa": "Ciało · głos · twarz",
-          "tekst": "mało ruchu, bezruch przed ważnym zdaniem · wyrazista barwa, pauzy · spokój, wzrok o sekundę za długo."
-        },
-        {
-          "nazwa": "Status",
-          "tekst": "wysoki, ale nieczytelny."
-        },
-        {
-          "nazwa": "Wytrąca mnie",
-          "tekst": "ktoś mnie rozpoznaje · ktoś mnie nie potrzebuje."
-        },
-        {
-          "nazwa": "Unikaj",
-          "tekst": "tajemniczości bez treści. Nieznajomy musi mieć konkretną wiedzę albo cel."
-        },
-        {
-          "nazwa": "Na opór",
-          "tekst": "nieznajomy gadatliwy i bliski, który i tak nic o sobie nie zdradza."
-        }
-      ],
-      "podpis": "Неизвестный / Неизвестная (инозримый), 1922"
+      "podpis": "Aby nikt cię nie rozgryzł"
     },
     {
       "id": "wyobcowany",
       "tytul": "Wyobcowany / Wyobcowana",
       "kategoria": "emploi",
       "zachowania": [
-        "Odmów udziału w rytuale (toaście, zdjęciu grupowym, życzeniach).",
-        "Zadaj pytanie o sens.",
-        "Powiedz prawdę, która rani.",
-        "Wyjdź w środku sceny i wróć.",
-        "Zrób coś przeciw sobie, symbolicznie.",
-        "Kpij z siebie na głos.",
-        "Zainteresuj się jedną osobą bez reszty, potem ją zostaw.",
-        "Kpij z entuzjazmu.",
-        "Milcz długo.",
-        "Przyjdź za wcześnie albo za późno.",
-        "Zaprzecz sobie.",
-        "Pokaż, że coś boli, nie mówiąc co."
+        "Stój z boku, na krawędzi, w drzwiach",
+        "Szukaj kąta albo wyjścia",
+        "Wychodź i wracaj",
+        "Milcz długo",
+        "Mów rzadko, ale pełnym głosem",
+        "Odpowiadaj z ironią",
+        "Patrz na wszystko jak na przedstawienie",
+        "Bądź zmęczony/a cudzymi sprawami",
+        "Kpij z entuzjazmu innych",
+        "Kpij z siebie na głos",
+        "Zadawaj pytania o sens",
+        "Mów prawdę, która rani",
+        "Odmawiaj udziału we wspólnych rytuałach: toaście, zdjęciu, życzeniach",
+        "Nie walcz o to, kto jest ważniejszy",
+        "Zaprzeczaj sam/a sobie",
+        "Szukaj wzrokiem jedynej osoby, która cię rozumie",
+        "Interesuj się jedną osobą bez reszty, potem ją zostawiaj",
+        "Pokazuj, że coś boli, ale nie mów co",
+        "Mów o śmierci przy stole",
+        "Gardź tymi, którzy próbują cię polubić"
       ],
-      "przed": [
-        {
-          "nazwa": "Funkcja w scenie",
-          "tekst": "skupia intrygę na sobie i przenosi ją poza sprawy osobiste: w pytanie o sens, ideę, bunt."
-        },
-        {
-          "nazwa": "Przed wejściem wiem",
-          "tekst": "dlaczego tu nie pasuję · co straciłem/am · jakie pytanie mnie gryzie · komu jeszcze ufam."
-        },
-        {
-          "nazwa": "Filtr",
-          "tekst": "partner to ktoś „stamtąd” albo jedyna osoba, która może zrozumieć · przestrzeń nie jest moja, szukam kąta albo wyjścia · świat jest sztuczny."
-        }
-      ],
-      "po": [
-        {
-          "nazwa": "Ciało · głos · twarz",
-          "tekst": "na krawędzi, z boku, w drzwiach · głos pełny jak u bohatera, ale używany oszczędnie · twarz zmęczona, ironiczna."
-        },
-        {
-          "nazwa": "Status",
-          "tekst": "odmawia gry o status i właśnie przez to wygrywa."
-        },
-        {
-          "nazwa": "Wytrąca mnie",
-          "tekst": "ciepło · ktoś, kto mnie nie ocenia · konieczność działania tu i teraz."
-        },
-        {
-          "nazwa": "Unikaj",
-          "tekst": "pozy „smutasa”. Wyobcowanie ma przyczynę i pytanie."
-        },
-        {
-          "nazwa": "Na opór",
-          "tekst": "wyobcowany, który bardzo chce należeć."
-        }
-      ],
-      "podpis": "Неприкаянный / Неприкаянная (инодушный), 1922"
+      "podpis": "Aby nie dać się wciągnąć do grupy"
     },
     {
       "id": "samochwal",
       "tytul": "Samochwał / Samochwałka",
       "kategoria": "emploi",
       "zachowania": [
-        "Opowiedz o swoim wyczynie.",
-        "Pokaż bliznę, medal albo zrzut ekranu.",
-        "Przejmij cudze zadanie.",
-        "Rzuć wyzwanie nieobecnemu.",
-        "Wycofaj się z wyzwania z hukiem.",
-        "Mów nisko, a gdy coś cię zaskoczy, piśnij.",
-        "Zajmij dużo miejsca.",
-        "Wydawaj rozkazy.",
-        "Powiedz, że to był twój plan.",
-        "Schowaj się za kimś słabszym.",
-        "Podbij stawkę.",
-        "Zaprzecz, że się bałeś/aś."
+        "Rozpychaj się, zajmuj dużo miejsca",
+        "Pręż mięśnie",
+        "Mów nisko, a gdy coś cię zaskoczy, piszcz",
+        "Kurcz się nagle przy każdym hałasie",
+        "Śmiej się głośno i za długo",
+        "Bądź pewny/a siebie, dopóki nic nie grozi",
+        "Opowiadaj o swoich wyczynach",
+        "Podbijaj stawkę w każdej opowieści",
+        "Pokazuj miejsca dawnych ran",
+        "Rzucaj wyzwania nieobecnym",
+        "Wycofuj się z wyzwań z hukiem",
+        "Wymyślaj wymówki, gdy trzeba działać",
+        "Kpij z tchórzostwa innych",
+        "Zaprzeczaj, że się bałeś/aś",
+        "Wydawaj rozkazy",
+        "Przejmuj cudze zadania",
+        "Mów, że to był twój plan",
+        "Chowaj się za słabszymi",
+        "Wypychaj słabszych przed siebie, gdy robi się groźnie",
+        "Przypisuj sobie cudze rany"
       ],
-      "przed": [
-        {
-          "nazwa": "Funkcja w scenie",
-          "tekst": "komplikuje akcję, bo przywłaszcza sobie cudze funkcje: bohatera, eksperta, opiekuna."
-        },
-        {
-          "nazwa": "Przed wejściem wiem",
-          "tekst": "kim twierdzę, że jestem · czego naprawdę się boję · jakie mam trofeum · kto zna prawdę o mnie."
-        },
-        {
-          "nazwa": "Filtr",
-          "tekst": "partner to publiczność dla mojej legendy · przestrzeń to pole bitwy, na niby · świat jest pełen tchórzy, oprócz mnie."
-        }
-      ],
-      "po": [
-        {
-          "nazwa": "Ciało · głos · twarz",
-          "tekst": "ciało rozdęte i szerokie, z nagłymi skurczami · bas, który przechodzi w falset · pewność siebie, która pęka."
-        },
-        {
-          "nazwa": "Status",
-          "tekst": "wysoki na pokaz, spada natychmiast przy prawdziwym zagrożeniu."
-        },
-        {
-          "nazwa": "Wytrąca mnie",
-          "tekst": "prawdziwe niebezpieczeństwo · prawdziwy bohater · mysz."
-        },
-        {
-          "nazwa": "Unikaj",
-          "tekst": "grania „macho” bez strachu. Bez strachu nie ma tej postaci."
-        },
-        {
-          "nazwa": "Na opór",
-          "tekst": "samochwał, który przechwala się swoimi porażkami."
-        }
-      ],
-      "podpis": "Хвастливый воин (Capitano), 1922; w tabeli tylko typ męski"
+      "podpis": "Aby wyglądać na odważniejszego/ą, niż jesteś"
     },
     {
       "id": "swat",
       "tytul": "Swat / Swatka (załatwiacz)",
       "kategoria": "emploi",
       "zachowania": [
-        "Przedstaw sobie dwie osoby.",
-        "Uzasadnij coś złego wzniosłym hasłem.",
-        "Mów „między nami”.",
-        "Obiecuj obu stronom co innego.",
-        "Licz swoją prowizję.",
-        "Komplementuj kogoś przy osobie, która może być zainteresowana.",
-        "Załatw coś przez telefon w trakcie sceny.",
-        "Zbagatelizuj ryzyko.",
-        "Przypomnij o długu wdzięczności.",
-        "Ustawiaj ludzi w przestrzeni jak pionki.",
-        "Wycofaj się, gdy robi się gorąco.",
-        "Powiedz: „Przecież wszyscy tak robią”."
+        "Krąż między ludźmi",
+        "Przywołuj ludzi gestem do siebie",
+        "Mów poufale, z mnóstwem zdrobnień",
+        "Bądź ciepły/a, ale oczami licz",
+        "Dopasowuj się do każdego rozmówcy",
+        "Mów każdemu to, co chce usłyszeć",
+        "Przedstawiaj sobie ludzi",
+        "Mów „między nami”",
+        "Chwal kogoś przy osobie, która może być zainteresowana",
+        "Ustawiaj ludzi w przestrzeni jak pionki",
+        "Obiecuj obu stronom co innego",
+        "Licz po cichu swoją prowizję",
+        "Zdradzaj cudze sekrety jako „ciekawostki”",
+        "Przypominaj o długach wdzięczności",
+        "Bagatelizuj ryzyko",
+        "Uzasadniaj złe rzeczy wzniosłymi hasłami",
+        "Mów: „Przecież wszyscy tak robią”",
+        "Wycofuj się, gdy robi się gorąco",
+        "Wyceniaj ludzi na głos jak towar",
+        "Proponuj interes nawet na pogrzebie"
       ],
-      "przed": [
-        {
-          "nazwa": "Funkcja w scenie",
-          "tekst": "broni niemoralnych postępków moralizatorskimi argumentami. Łączy ludzi i interesy."
-        },
-        {
-          "nazwa": "Przed wejściem wiem",
-          "tekst": "kogo z kim chcę połączyć i co z tego będę miał/a · jaką wzniosłą zasadę przywołam · komu jestem coś winien/winna · co wiem o wszystkich."
-        },
-        {
-          "nazwa": "Filtr",
-          "tekst": "partner to jednocześnie towar i klient · przestrzeń to sieć kontaktów · świat: wszystko da się załatwić."
-        }
-      ],
-      "po": [
-        {
-          "nazwa": "Ciało · głos · twarz",
-          "tekst": "ruch, krążenie między ludźmi · głos poufały, dużo zdrobnień · twarz ciepła, oczy liczą."
-        },
-        {
-          "nazwa": "Status",
-          "tekst": "dopasowuje się do każdego rozmówcy."
-        },
-        {
-          "nazwa": "Wytrąca mnie",
-          "tekst": "ktoś, kogo nie da się kupić · dwoje ludzi dogaduje się beze mnie."
-        },
-        {
-          "nazwa": "Unikaj",
-          "tekst": "wulgarnej karykatury „stręczycielki”."
-        },
-        {
-          "nazwa": "Na opór",
-          "tekst": "swat, który naprawdę wierzy w miłość."
-        }
-      ],
-      "podpis": "Сводня (Сваха), 1922; w tabeli tylko typ żeński"
+      "podpis": "Aby połączyć ludzi i coś na tym zyskać"
     },
     {
       "id": "chor",
       "tytul": "Chór (współdziałający)",
       "kategoria": "emploi",
       "zachowania": [
-        "Reagujcie całą grupą.",
-        "Wypełnij puste miejsce na scenie.",
-        "Zbudujcie otoczenie dźwiękiem.",
-        "Powtórz najważniejsze słowo.",
-        "Podaj rekwizyt.",
-        "Wypowiedz opinię „miasta” albo „firmy”.",
-        "Zastygnij, żeby dać uwagę innym.",
-        "Zróbcie wejście tłumu.",
-        "Przeszkodźcie w kulminacji.",
-        "Zabierz kogoś ze sceny.",
-        "Zgadźcie się chórem; jedna osoba się wyłamuje.",
-        "Zmieniaj rolę: świadek, mebel, pogoda."
+        "Reagujcie całą grupą",
+        "Oddychajcie wspólnym rytmem",
+        "Ruszajcie się razem jak jedno ciało",
+        "Naśladuj ruch głównej postaci",
+        "Odbijaj na twarzy to, co dzieje się w głównej akcji",
+        "Wypełniaj puste miejsce na scenie",
+        "Zbierajcie się wokół tego, kto mówi",
+        "Rozstępujcie się przed kimś ważnym",
+        "Wchodźcie i wychodźcie jak tłum",
+        "Zastygaj, żeby skupić uwagę na innych",
+        "Budujcie otoczenie dźwiękiem",
+        "Komentujcie szeptem",
+        "Powtarzaj najważniejsze słowo",
+        "Wypowiadaj opinię „miasta” albo „firmy”",
+        "Zgadzajcie się chórem; niech jedna osoba się wyłamuje",
+        "Mów to, czego główna postać nie może powiedzieć",
+        "Podawaj innym to, czego potrzebują",
+        "Zmieniaj rolę: świadek, mebel, pogoda",
+        "Buczcie na główną postać",
+        "Przedrzeźniajcie chórem tego, kto mówi",
+        "Głosujcie na głos, kto ma zniknąć ze sceny"
       ],
-      "przed": [
-        {
-          "nazwa": "Funkcja w scenie",
-          "tekst": "przejmuje zadania głównych postaci, których one nie mogą wykonać, bo akcja musi być oszczędna."
-        },
-        {
-          "nazwa": "Przed wejściem wiemy",
-          "tekst": "czego potrzebuje główna para w tej scenie · kim jesteśmy razem: tłumem, rodziną, zespołem · jaki mamy wspólny rytm · co wiemy."
-        },
-        {
-          "nazwa": "Filtr",
-          "tekst": "partnerem jest cała scena · przestrzeń trzeba wypełniać i opróżniać · świat mówi naszym głosem."
-        }
-      ],
-      "po": [
-        {
-          "nazwa": "Ciało · głos · twarz",
-          "tekst": "synchronizacja z grupą · wspólny rytm · twarz reaguje na główną akcję."
-        },
-        {
-          "nazwa": "Status",
-          "tekst": "grupowy."
-        },
-        {
-          "nazwa": "Wytrąca nas",
-          "tekst": "solista w chórze."
-        },
-        {
-          "nazwa": "Unikaj",
-          "tekst": "stania jak statysta bez zadania."
-        },
-        {
-          "nazwa": "Na opór",
-          "tekst": "jedna osoba z chóru przejmuje scenę."
-        }
-      ],
-      "podpis": "Со-действующие, 1922"
+      "podpis": "Aby wspierać scenę jako grupa"
     }
   ]
 });

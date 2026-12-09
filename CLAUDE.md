@@ -15,7 +15,9 @@ Statyczna strona: HTML + CSS + zwykły JS, bez budowania i bez bibliotek z inter
 - `dane/talie/*.js` – talie kart; każdy plik dopisuje się do `window.TALIE` (nazwa, kategorie, źródło, status praw,
   karty). Nie edytować ręcznie – są generowane:
   - `stanislawski.js` z `zrodlo/oryginal.html` przez `narzedzia/wyciagnij-karty.js`,
-  - `meyerhold.js` z pliku `Fast-food Meyerhold … .md` przez `narzedzia/talia-z-markdown.js meyerhold`
+  - `meyerhold.js` z pliku `Fast-food Meyerhold - talia do aplikacji.md` przez `narzedzia/talia-z-markdown.js meyerhold`
+    (zasady pisania list są na górze tego pliku; pełny przewodnik dla prowadzącego, z nazwami rosyjskimi
+    i polami filtr/status/na opór, to `Fast-food Meyerhold karty archetypów … .md` – aplikacja go nie czyta)
     (format pliku .md opisany na górze generatora; nową talię dopisuje się w jego tabeli TALIE).
   - Nowa talia = nowy plik w `dane/talie/` + linia `<script>` w `index.html` + wpis w `sw.js`.
   - Karta: `id, tytul, kategoria, zachowania[]` (z nich 3 impulsy) oraz opcjonalnie `podtytul`, `podpis`,

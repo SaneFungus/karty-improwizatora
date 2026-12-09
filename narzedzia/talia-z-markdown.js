@@ -6,7 +6,8 @@
 // Jak musi wyglądać plik .md, żeby karta została rozpoznana:
 //   ## Karty ...                 sekcja z kartami (nagłówek drugiego stopnia zaczyna się od "Karty")
 //   ### 1. TYTUŁ / TYTUŁ         jedna karta (numer, kropka, tytuł)
-//   *tekst kursywą*              pierwsza linia kursywą = podpis pod tytułem (np. nazwa oryginalna)
+//   **Cel:** Aby ...             cel karty = podpis pod tytułem (pokazywany też przy 3 impulsach)
+//   *tekst kursywą*              albo: pierwsza linia kursywą = podpis pod tytułem (np. nazwa oryginalna)
 //   **Nazwa pola:** treść        pole karty; pola przed listą i po liście pokazują się w tej kolejności
 //   **Lista:**                   po tej linii punkty "- ..." to lista zachowań (z niej losowane są 3 impulsy)
 // Inne części dokumentu (wstęp, zasady, tabele, źródła) są pomijane.
@@ -19,11 +20,13 @@ const KATALOG = path.join(__dirname, '..');
 // Opis talii: plik źródłowy i dane, których nie ma w samym Markdownie.
 const TALIE = {
   meyerhold: {
-    plik: 'Fast-food Meyerhold karty archetypów do improwizacji.md',
+    // wersja oczyszczona dla aplikacji; pełny przewodnik dla prowadzącego zostaje w
+    // 'Fast-food Meyerhold karty archetypów do improwizacji.md'
+    plik: 'Fast-food Meyerhold - talia do aplikacji.md',
     nazwa: 'Fast-food Meyerhold',
     opis: 'Karty archetypów: funkcja postaci z tabeli emploi (1922) w formie list Johnstone\'a.',
     zrodlo: 'tabela emploi z 1922 r. (Meyerhold) i forma list Johnstone\'a; listy napisane na nowo',
-    status: 'roboczy: listy do sprawdzenia na zajęciach',
+    status: 'roboczy: listy po redakcji, do sprawdzenia na zajęciach',
     kategoria: 'emploi',
     kategorie: { emploi: 'Archetypy (emploi)' }
   }
@@ -65,6 +68,8 @@ for (const surowa of linie) {
   if (!k || !l) continue;
   if (/^\*[^*].*\*$/.test(l) && !k.podpis && !k.przed.length) { k.podpis = bezFormatowania(l); continue; }
   if (/^\*\*Lista:?\*\*:?$/.test(l)) { wLiscie = true; continue; }
+  const cel = l.match(/^\*\*Cel:\*\*\s*(.+)$/);
+  if (cel) { k.podpis = bezFormatowania(cel[1]); continue; }
   const pole = l.match(/^\*\*(.+?):\*\*\s*(.+)$/);
   if (pole) { (wLiscie || k.zachowania.length ? k.po : k.przed).push({ nazwa: pole[1].trim(), tekst: bezFormatowania(pole[2]) }); wLiscie = false; continue; }
   if (wLiscie && /^[-*] /.test(l)) { k.zachowania.push(bezFormatowania(l.slice(2))); continue; }
@@ -85,6 +90,7 @@ console.log('Razem kart: ' + karty.length + '  ->  ' + CEL);
 if (problemy.length) { console.log('PROBLEMY:\n  ' + problemy.join('\n  ')); process.exit(1); }
 if (!process.argv.includes('--zapisz')) { console.log('Podgląd. Dodaj --zapisz, aby zapisać.'); process.exit(0); }
 
+karty.forEach(function (x) { if (!x.przed.length) delete x.przed; if (!x.po.length) delete x.po; });
 const talia = {
   id: id, nazwa: opis.nazwa, opis: opis.opis, zrodlo: opis.zrodlo, status: opis.status,
   kategorie: opis.kategorie, karty: karty
