@@ -29,6 +29,33 @@ const TALIE = {
     status: 'roboczy: listy po redakcji, do sprawdzenia na zajęciach',
     kategoria: 'emploi',
     kategorie: { emploi: 'Archetypy (emploi)' }
+  },
+  jung: {
+    plik: 'Archetypy Junga - talia do aplikacji.md',
+    nazwa: 'Archetypy Junga',
+    opis: 'Dwanaście archetypów w popularnej wersji Mark i Pearson, rozwijającej pojęcie archetypu Junga.',
+    zrodlo: 'C. G. Jung; lista dwunastu archetypów: M. Mark, C. S. Pearson (2001); listy napisane od nowa',
+    status: 'roboczy: szkic list, do sprawdzenia na zajęciach',
+    kategoria: 'archetyp',
+    kategorie: { archetyp: 'Archetypy Junga' }
+  },
+  enneagram: {
+    plik: 'Enneagram - talia do aplikacji.md',
+    nazwa: 'Enneagram',
+    opis: 'Dziewięć typów Enneagramu jako postaci do sceny.',
+    zrodlo: 'typy Enneagramu (nazwy uproszczone); listy napisane od nowa',
+    status: 'roboczy: szkic list, do sprawdzenia na zajęciach',
+    kategoria: 'enneagram',
+    kategorie: { enneagram: 'Typy Enneagramu' }
+  },
+  temperamenty: {
+    plik: 'Cztery temperamenty - talia do aplikacji.md',
+    nazwa: 'Cztery temperamenty',
+    opis: 'Sangwinik, choleryk, melancholik i flegmatyk ze starożytnej teorii humorów.',
+    zrodlo: 'Hipokrates, Galen; listy napisane od nowa',
+    status: 'roboczy: szkic list, do sprawdzenia na zajęciach',
+    kategoria: 'temperament',
+    kategorie: { temperament: 'Temperamenty' }
   }
 };
 
