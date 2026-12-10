@@ -690,48 +690,114 @@
     return linie;
   }
 
+  // Dzieli osoby na sceny po 2 albo 3. Nikt nie zostaje sam:
+  // przy dwójkach nieparzysta osoba dołącza do ostatniej pary, przy trójkach reszta tworzy dwójki.
+  function rozmiaryScen(n, wielkosc) {
+    if (wielkosc === 'auto') wielkosc = n > 10 ? 3 : 2;
+    wielkosc = parseInt(wielkosc, 10) || 0;
+    if (!wielkosc || n <= wielkosc) return [n];
+    var r = [], i;
+    if (wielkosc === 2) {
+      for (i = 0; i < Math.floor(n / 2); i++) r.push(2);
+      if (n % 2) r[r.length - 1] = 3;
+    } else {
+      var trojek = Math.floor(n / 3), reszta = n % 3;
+      if (reszta === 1) { trojek -= 1; reszta = 4; }
+      for (i = 0; i < trojek; i++) r.push(3);
+      for (i = 0; i < reszta / 2; i++) r.push(2);
+    }
+    return r;
+  }
+
+  var scenyGrupy = [], zagraneSceny = [];
+
   function losujGrupe() {
     var gracze = graczeZPola();
     if (!gracze.length) { toast('Wpisz imiona albo liczbę osób'); return; }
     var kat = $('grupaKategoria').value, pary = $('grupaPary').checked, impulsy = $('grupaImpulsy').checked;
-    zapamietaj('grupaImiona', $('poleImiona').value); zapamietaj('grupaKategoria', kat);
+    var podzial = $('grupaPodzial').value;
+    zapamietaj('grupaImiona', $('poleImiona').value); zapamietaj('grupaKategoria', kat); zapamietaj('grupaPodzial', podzial);
     var pula = KARTY.filter(function (k) {
       if (kat === 'all') return true;
       if (kat === 'ulubione') return stan.ulubione.indexOf(k.id) >= 0;
       return k.kategoria === kat;
     });
     if (!pula.length) { toast('Brak kart w tej kategorii'); return; }
+    var rozmiary = rozmiaryScen(gracze.length, podzial);
+    if (rozmiary.length > 1) gracze = tasuj(gracze); // przy podziale partnerzy są losowi
     var talia = [], wynik = [];
-    gracze.forEach(function (g, i) {
-      var k;
-      if (pary) {
-        if (i % 2 === 0) k = losowy([karta('wysoki-status'), karta('niski-status')]);
-        else k = wynik[i - 1].kartaId === 'wysoki-status' ? karta('niski-status') : karta('wysoki-status');
-      } else {
-        if (!talia.length) talia = tasuj(pula);
-        k = talia.pop();
-      }
-      wynik.push({ gracz: g, kartaId: k.id, impulsy: impulsy, zachowania: impulsy ? tasuj(k.zachowania).slice(0, 3) : k.zachowania.slice() });
+    scenyGrupy = []; zagraneSceny = [];
+    var start = 0;
+    rozmiary.forEach(function (ile) {
+      var scena = [];
+      gracze.slice(start, start + ile).forEach(function (g, i) {
+        var k;
+        if (pary) {
+          if (i % 2 === 0) k = i === 2 ? karta(losowy(['wysoki-status', 'niski-status'])) : losowy([karta('wysoki-status'), karta('niski-status')]);
+          else k = scena[i - 1].kartaId === 'wysoki-status' ? karta('niski-status') : karta('wysoki-status');
+        } else {
+          if (!talia.length) talia = tasuj(pula);
+          k = talia.pop();
+        }
+        var o = { gracz: g, kartaId: k.id, impulsy: impulsy, zachowania: impulsy ? tasuj(k.zachowania).slice(0, 3) : k.zachowania.slice() };
+        scena.push(o); wynik.push(o);
+      });
+      scenyGrupy.push(scena);
+      start += ile;
     });
     wynikGrupy = wynik;
     renderujGrupe();
   }
 
+  function htmlLosu(w) {
+    var k = karta(w.kartaId);
+    var lista = w.impulsy ? '<ol>' + w.zachowania.map(function (z) { return '<li>' + esc(z) + '</li>'; }).join('') + '</ol>' : '';
+    return '<div class="los kat-' + k.kategoria + '"><div class="kto">' + esc(w.gracz) + '</div>' +
+      '<div class="co">' + esc(k.tytul) + '</div>' + lista + '</div>';
+  }
+
   function renderujGrupe() {
-    $('wynikGrupy').innerHTML = wynikGrupy.map(function (w) {
-      var k = karta(w.kartaId);
-      var lista = w.impulsy ? '<ol>' + w.zachowania.map(function (z) { return '<li>' + esc(z) + '</li>'; }).join('') + '</ol>' : '';
-      return '<div class="los kat-' + k.kategoria + '"><div class="kto">' + esc(w.gracz) + '</div>' +
-        '<div class="co">' + esc(k.tytul) + '</div>' + lista + '</div>';
-    }).join('');
+    var podzial = scenyGrupy.length > 1;
+    $('wynikGrupy').classList.toggle('podzial', podzial);
+    if (podzial) {
+      $('wynikGrupy').innerHTML = scenyGrupy.map(function (sc, i) {
+        var zagrana = zagraneSceny.indexOf(i) >= 0;
+        return '<div class="scena-grupy' + (zagrana ? ' zagrana' : '') + '"><div class="gora-sceny-grupy"><h3>Scena ' + (i + 1) +
+          (zagrana ? ' <span class="zagrana">· zagrana</span>' : '') + '</h3>' +
+          '<button class="przycisk glowny" data-scena-grupy="' + i + '">' + Ikony.svg('graj') + 'Zagraj</button></div>' +
+          '<div class="osoby">' + sc.map(htmlLosu).join('') + '</div></div>';
+      }).join('');
+    } else {
+      $('wynikGrupy').innerHTML = wynikGrupy.map(htmlLosu).join('');
+    }
     $('akcjeGrupy').hidden = !wynikGrupy.length;
+    $('grupaScena').hidden = podzial;
   }
 
   $('losujGrupe').addEventListener('click', losujGrupe);
   $('grupaPonow').addEventListener('click', losujGrupe);
   $('grupaPary').addEventListener('change', function () { $('grupaKategoria').disabled = $('grupaPary').checked; });
   $('grupaScena').addEventListener('click', function () { zacznijScene(wynikGrupy); });
-  $('grupaDrukuj').addEventListener('click', function () { drukuj(blokiSkladu(wynikGrupy)); });
+  $('wynikGrupy').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-scena-grupy]');
+    if (!b) return;
+    var i = parseInt(b.getAttribute('data-scena-grupy'), 10);
+    if (zagraneSceny.indexOf(i) < 0) zagraneSceny.push(i);
+    zacznijScene(scenyGrupy[i]);
+    renderujGrupe();
+  });
+  $('grupaDrukuj').addEventListener('click', function () {
+    if (scenyGrupy.length < 2) { drukuj(blokiSkladu(wynikGrupy)); return; }
+    var b = [];
+    scenyGrupy.forEach(function (sc, i) {
+      var czesc = blokiSkladu(sc, 'Scena ' + (i + 1));
+      if (i > 0) b.push({ typ: 'ciecie' });
+      b = b.concat(czesc.slice(0, -2)); // stopka tylko raz, na końcu
+    });
+    b.push({ typ: 'odstep', h: 6 });
+    b.push({ typ: 'maly', tekst: stopkaWydruku() });
+    drukuj(b);
+  });
 
   // ================= ARCHIWUM =================
   var urlMiniatur = [];
@@ -870,6 +936,7 @@
   renderujKarty();
   renderujKategorieGrupy();
   $('poleImiona').value = czytaj('grupaImiona', '');
+  $('grupaPodzial').value = czytaj('grupaPodzial', '0');
   odswiezDrukarke();
 
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {

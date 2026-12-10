@@ -156,6 +156,13 @@ textarea, .opcje input[type="text"], .opcje select {
 .los .kto { font-weight: 800; font-size: 1.05rem; }
 .los .co { font-weight: 700; color: var(--kolor-kat); }
 .los ol { margin: 6px 0 0; padding-left: 20px; font-size: .92rem; color: var(--tekst-2); }
+.wynik-grupy.podzial { grid-template-columns: 1fr; gap: 14px; }
+.scena-grupy { background: var(--powierzchnia-2); border: 1px solid var(--ramka); border-radius: var(--promien); padding: 12px; }
+.scena-grupy .gora-sceny-grupy { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.scena-grupy .gora-sceny-grupy h3 { font-size: 1.05rem; margin: 0; }
+.gora-sceny-grupy .zagrana { font-size: .85rem; color: var(--tekst-2); font-weight: 600; }
+.scena-grupy .osoby { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.scena-grupy.zagrana { opacity: .6; }
 
 /* Archiwum */
 .ramka { background: var(--powierzchnia); border: 1px solid var(--ramka); border-radius: var(--promien); padding: 14px; margin: 10px 0 16px; }

@@ -6,10 +6,10 @@
   <title>Karty Improwizatora</title>
   <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0f1220" media="(prefers-color-scheme: dark)">
-  <link rel="manifest" href="manifest.webmanifest?v=2">
-  <link rel="icon" href="assets/ikony/favicon-32.png?v=2" sizes="32x32">
-  <link rel="apple-touch-icon" href="assets/ikony/apple-touch-icon.png?v=2">
-  <link rel="stylesheet" href="assets/style.css?v=2">
+  <link rel="manifest" href="manifest.webmanifest?v=3">
+  <link rel="icon" href="assets/ikony/favicon-32.png?v=3" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/ikony/apple-touch-icon.png?v=3">
+  <link rel="stylesheet" href="assets/style.css?v=3">
 </head>
 <body>
   <header class="naglowek">
@@ -55,6 +55,14 @@
       <div class="opcje">
         <label>Karty z kategorii
           <select id="grupaKategoria"></select>
+        </label>
+        <label>Podział na sceny
+          <select id="grupaPodzial">
+            <option value="0">Cała grupa w jednej scenie</option>
+            <option value="2">Sceny dwójkowe</option>
+            <option value="3">Sceny trójkowe</option>
+            <option value="auto">Dwójki, a przy dużej grupie trójki</option>
+          </select>
         </label>
         <label class="zaznacz"><input type="checkbox" id="grupaPary"> Pary: wysoki i niski status</label>
         <label class="zaznacz"><input type="checkbox" id="grupaImpulsy" checked> Dodaj każdemu 3 impulsy</label>
@@ -181,11 +189,11 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="dane/karty.js?v=2"></script>
-  <script src="dane/setup.js?v=2"></script>
-  <script src="assets/ikony.js?v=2"></script>
-  <script src="assets/drukarka.js?v=2"></script>
-  <script src="assets/archiwum.js?v=2"></script>
-  <script src="assets/app.js?v=2"></script>
+  <script src="dane/karty.js?v=3"></script>
+  <script src="dane/setup.js?v=3"></script>
+  <script src="assets/ikony.js?v=3"></script>
+  <script src="assets/drukarka.js?v=3"></script>
+  <script src="assets/archiwum.js?v=3"></script>
+  <script src="assets/app.js?v=3"></script>
 </body>
 </html>
