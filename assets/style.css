@@ -17,6 +17,7 @@
   --k-archetype: #6d28d9;
   --k-relation: #e11d48;
   --k-seduction: #c026d3;
+  --k-emploi: #0f766e;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -24,7 +25,7 @@
     --tlo: #0f1220; --powierzchnia: #171b2e; --powierzchnia-2: #1f2440; --ramka: #2b3152;
     --tekst: #eef0f8; --tekst-2: #a2a8c3; --glowny: #6366f1; --akcent: #fbbf24; --akcent-tlo: #3b2a0a;
     --niebezpieczny: #fb7185; --cien: 0 1px 2px rgba(0,0,0,.3);
-    --k-status: #fbbf24; --k-archetype: #a78bfa; --k-relation: #fb7185; --k-seduction: #e879f9;
+    --k-status: #fbbf24; --k-archetype: #a78bfa; --k-relation: #fb7185; --k-seduction: #e879f9; --k-emploi: #2dd4bf;
     color-scheme: dark;
   }
 }
@@ -32,7 +33,7 @@
   --tlo: #0f1220; --powierzchnia: #171b2e; --powierzchnia-2: #1f2440; --ramka: #2b3152;
   --tekst: #eef0f8; --tekst-2: #a2a8c3; --glowny: #6366f1; --akcent: #fbbf24; --akcent-tlo: #3b2a0a;
   --niebezpieczny: #fb7185; --cien: 0 1px 2px rgba(0,0,0,.3);
-  --k-status: #fbbf24; --k-archetype: #a78bfa; --k-relation: #fb7185; --k-seduction: #e879f9;
+  --k-status: #fbbf24; --k-archetype: #a78bfa; --k-relation: #fb7185; --k-seduction: #e879f9; --k-emploi: #2dd4bf;
   color-scheme: dark;
 }
 
@@ -65,6 +66,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .naglowek-tytul { flex: 1; min-width: 0; }
 .naglowek-tytul h1 { font-size: 1.1rem; font-weight: 800; }
 .naglowek-tytul p { margin: 0; font-size: .8rem; color: var(--tekst-2); }
+/* numer wersji; przytrzymanie 3 s włącza tryb recenzenta (assets/reviewer-overlay.js) */
+/* mały w tekście, ale pole dotyku ok. 44 px dzięki paddingowi i ujemnym marginesom */
+.wersja { position: relative; padding: 14px 12px; margin: -14px -12px -14px -12px; border: 0; background: none;
+  cursor: pointer; color: inherit; font: inherit; -webkit-user-select: none; user-select: none;
+  -webkit-touch-callout: none; touch-action: manipulation; }
 
 main { max-width: 1100px; margin: 0 auto; padding: 14px; }
 .widok { display: none; }
@@ -112,6 +118,13 @@ main { max-width: 1100px; margin: 0 auto; padding: 14px; }
   border: 1px solid var(--ramka); background: var(--powierzchnia); color: var(--tekst-2); font-weight: 600; cursor: pointer;
 }
 .filtry button.aktywny { background: var(--tekst); color: var(--tlo); border-color: var(--tekst); }
+.filtry.talie { padding-top: 0; margin-bottom: 12px; }
+.filtry.talie button.aktywny { background: var(--glowny); border-color: var(--glowny); color: #fff; }
+.okno-podpis { margin: 2px 0 0; font-size: .85rem; font-style: italic; color: var(--tekst-2); }
+.sekcje-karty { margin: 0 0 12px; display: grid; gap: 8px; }
+#oknoPo .sekcje-karty { margin: 12px 0 0; }
+.sekcje-karty dt { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--kolor-kat, var(--glowny)); }
+.sekcje-karty dd { margin: 2px 0 0; }
 .licznik { font-size: .85rem; color: var(--tekst-2); margin: 6px 0 10px; }
 
 /* Siatka kart */
@@ -137,6 +150,7 @@ mark { background: #fde68a; color: #111; border-radius: 3px; padding: 0 1px; }
 .kat-archetype { --kolor-kat: var(--k-archetype); }
 .kat-relation { --kolor-kat: var(--k-relation); }
 .kat-seduction { --kolor-kat: var(--k-seduction); }
+.kat-emploi { --kolor-kat: var(--k-emploi); }
 .kat-wlasna { --kolor-kat: var(--glowny); }
 .pusto { text-align: center; padding: 40px 0; color: var(--tekst-2); }
 
@@ -266,3 +280,8 @@ textarea, .opcje input[type="text"], .opcje select {
   transform: translate(-50%, 20px); opacity: 0; pointer-events: none; transition: .2s;
   background: var(--tekst); color: var(--tlo); padding: 10px 16px; border-radius: 12px; font-weight: 600; max-width: 90vw; text-align: center; }
 .toast.widoczny { opacity: 1; transform: translate(-50%, 0); }
+/* rola z losowania setupu i uwaga o zmianie obsady */
+.scena-karta .rola { font-size: .8rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--kolor-kat); margin: 2px 0 -2px; }
+.setup-uwaga { display: block; font-size: .78rem; font-weight: 600; color: var(--niebezpieczny, #b3261e); margin-top: 2px; }
+.setup-pusty { margin: 0; padding: 10px 12px; font-size: .9rem; color: var(--tekst-2); text-align: center; }
+.setup-info { display: block; font-size: .75rem; font-weight: 600; color: var(--tekst-2); margin-top: 2px; }

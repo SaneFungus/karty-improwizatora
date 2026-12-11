@@ -12,11 +12,23 @@ Statyczna strona: HTML + CSS + zwykły JS, bez budowania i bez bibliotek z inter
 - `assets/drukarka.js` – Web Bluetooth + protokół drukarek MX/GB („cat printer”), składanie wydruku z tekstu.
 - `assets/archiwum.js` – IndexedDB (zajęcia, sceny, zdjęcia), zmniejszanie zdjęć, eksport ZIP.
 - `assets/ikony.js` – ikony SVG wbudowane w kod.
-- `dane/karty.js` – `window.KARTY`, generowane z `zrodlo/oryginal.html` przez `narzedzia/wyciagnij-karty.js`.
+- `dane/talie/*.js` – talie kart; każdy plik dopisuje się do `window.TALIE` (nazwa, kategorie, źródło, status praw,
+  karty). Nie edytować ręcznie – są generowane:
+  - `stanislawski.js` z `zrodlo/oryginal.html` przez `narzedzia/wyciagnij-karty.js`,
+  - `meyerhold.js` z pliku `Fast-food Meyerhold - talia do aplikacji.md` przez `narzedzia/talia-z-markdown.js meyerhold`
+    (zasady pisania list są na górze tego pliku; pełny przewodnik dla prowadzącego, z nazwami rosyjskimi
+    i polami filtr/status/na opór, to `Fast-food Meyerhold karty archetypów … .md` – aplikacja go nie czyta)
+    (format pliku .md opisany na górze generatora; nową talię dopisuje się w jego tabeli TALIE).
+  - Nowa talia = nowy plik w `dane/talie/` + linia `<script>` w `index.html` + wpis w `sw.js`.
+  - Karta: `id, tytul, kategoria, zachowania[]` (z nich 3 impulsy) oraz opcjonalnie `podtytul`, `podpis`,
+    `przed[]` / `po[]` (pola `{nazwa, tekst}` pokazywane nad i pod listą).
+- `dane/setup.js` – `window.SETUP`: miejsca (z min/max osób) i relacje zależne od liczby
+  osób w scenie (solo, pary, trojki, grupy + napiecia). Prowadzone tylko tutaj, ręcznie
+  (dawniej kopiowane z generatora strony impro – już nie). Pozycje `[nowe]` czekają na redakcję autora.
 - `sw.js`, `manifest.webmanifest` – tryb offline i instalacja na telefonie.
 
 ## Etapy
-1. Lokalnie, bez chmury (zrobione 2026-12-05, druk czeka na test z prawdziwą MX10).
+1. Lokalnie, bez chmury (zrobione 2026-12-05, druk tekstu i zdjęć sprawdzony na MX10).
 2. Chmura: logowanie, wspólny bank kart, archiwum zdjęć (plan: Supabase, region UE).
 3. Płatny dostęp – dopiero po ustaleniu praw do treści kart.
 
