@@ -174,6 +174,7 @@ textarea, .opcje input[type="text"], .opcje select {
 .scena-grupy { background: var(--powierzchnia-2); border: 1px solid var(--ramka); border-radius: var(--promien); padding: 12px; }
 .scena-grupy .gora-sceny-grupy { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
 .scena-grupy .gora-sceny-grupy h3 { font-size: 1.05rem; margin: 0; }
+.przyciski-sceny-grupy { display: flex; gap: 8px; }
 .gora-sceny-grupy .zagrana { font-size: .85rem; color: var(--tekst-2); font-weight: 600; }
 .scena-grupy .osoby { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
 .scena-grupy.zagrana { opacity: .6; }

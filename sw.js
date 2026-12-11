@@ -1,6 +1,6 @@
 // Service worker: aplikacja działa bez internetu (np. w sali bez Wi-Fi).
 // Przy każdej zmianie plików podbij WERSJA (robi to narzedzia/bump-wersji.py).
-var WERSJA = 8;
+var WERSJA = 9;
 var PAMIEC = 'karty-improwizatora-v' + WERSJA;
 var PLIKI = [
   './',

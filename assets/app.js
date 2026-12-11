@@ -886,7 +886,9 @@
         var zagrana = zagraneSceny.indexOf(i) >= 0;
         return '<div class="scena-grupy' + (zagrana ? ' zagrana' : '') + '"><div class="gora-sceny-grupy"><h3>Scena ' + (i + 1) +
           (zagrana ? ' <span class="zagrana">· zagrana</span>' : '') + '</h3>' +
-          '<button class="przycisk glowny" data-scena-grupy="' + i + '">' + Ikony.svg('graj') + 'Zagraj</button></div>' +
+          '<div class="przyciski-sceny-grupy">' +
+          '<button class="przycisk" data-druk-sceny="' + i + '" aria-label="Drukuj scenę ' + (i + 1) + '" title="Drukuj tę scenę">' + Ikony.svg('drukarka') + '</button>' +
+          '<button class="przycisk glowny" data-scena-grupy="' + i + '">' + Ikony.svg('graj') + 'Zagraj</button></div></div>' +
           '<div class="osoby">' + sc.map(htmlLosu).join('') + '</div></div>';
       }).join('');
     } else {
@@ -901,6 +903,12 @@
   $('grupaPary').addEventListener('change', function () { $('grupaKategoria').disabled = $('grupaPary').checked; });
   $('grupaScena').addEventListener('click', function () { zacznijScene(wynikGrupy); });
   $('wynikGrupy').addEventListener('click', function (e) {
+    var d = e.target.closest('[data-druk-sceny]');
+    if (d) {
+      var nr = parseInt(d.getAttribute('data-druk-sceny'), 10);
+      drukuj(blokiSkladu(scenyGrupy[nr], 'Scena ' + (nr + 1))); // tylko druk: bez trybu sceny i bez zapisu w archiwum
+      return;
+    }
     var b = e.target.closest('[data-scena-grupy]');
     if (!b) return;
     var i = parseInt(b.getAttribute('data-scena-grupy'), 10);
